@@ -13,13 +13,15 @@ body{font-family:Georgia,serif;line-height:1.7;margin:0;background:var(--bg-ligh
 header{background:var(--primary);color:#fff;padding:2rem 1rem;text-align:center}
 header h1{margin:0;font-size:clamp(1.8rem,7vw,2.5rem);line-height:1.2;font-family:'Playfair Display',serif}
 header p{font-style:italic;margin-bottom:0}
-nav{background:var(--secondary);position:sticky;top:0;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+nav{background:var(--secondary);position:-webkit-sticky;position:sticky;top:0;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 nav ul.menu{list-style:none;margin:0;padding:0;display:flex;justify-content:center}
 .menu>li{position:relative;margin:0}
-.dropbtn{display:block;color:#fff;padding:1rem 1.5rem;text-decoration:none;font:bold 1rem/1.7 Georgia,serif;cursor:pointer;border:0;background:none}
+.dropbtn{display:block;color:#fff;padding:1rem 1.5rem;text-decoration:none;font:bold 1rem/1.7 Georgia,serif;cursor:pointer}
 .dropbtn:hover{background:var(--accent)}
-.dropdown-content{display:none;position:absolute;left:50%;transform:translateX(-50%);background:#fff;width:max-content;min-width:220px;max-width:90vw;max-height:70vh;overflow-y:auto;box-shadow:0 8px 16px rgba(0,0,0,.2);border-top:3px solid var(--accent)}
-.show{display:block}
+#ricetteMenu{margin:0;padding:0;border:0}
+#ricetteMenu summary{color:#fff;list-style:none}
+#ricetteMenu summary::-webkit-details-marker{display:none}
+.dropdown-content{position:absolute;left:50%;transform:translateX(-50%);background:#fff;width:max-content;min-width:220px;max-width:90vw;max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 8px 16px rgba(0,0,0,.2);border-top:3px solid var(--accent)}
 .dropdown-content a{color:var(--text-dark);padding:12px 16px;text-decoration:none;display:block;font-weight:bold;border-bottom:1px solid #eee}
 .dropdown-content a:hover,.dropdown-content a:focus{background:var(--accent);color:#fff}
 main{max-width:950px;margin:3rem auto;padding:0 1rem}
@@ -32,8 +34,8 @@ h2{color:var(--primary);font-family:'Playfair Display',serif;font-size:clamp(1.6
 h3{color:var(--secondary);margin-top:1.5rem;border-bottom:1px dashed var(--bg-dark)}
 ul,ol{padding-left:1.2rem}
 li{margin-bottom:.5rem}
-details{margin-top:1.5rem;border-top:2px solid var(--bg-dark);padding-top:1rem}
-summary{cursor:pointer;font-weight:bold;color:var(--primary)}
+.recipe-content details{margin-top:1.5rem;border-top:2px solid var(--bg-dark);padding-top:1rem}
+.recipe-content summary{cursor:pointer;font-weight:bold;color:var(--primary)}
 .fonte{font-size:.9rem;font-style:italic}
 a{color:var(--primary)}
 footer{text-align:center;padding:3rem 1rem;background:var(--bg-dark)}
@@ -52,8 +54,9 @@ footer{text-align:center;padding:3rem 1rem;background:var(--bg-dark)}
 <ul class="menu">
 <li><a href="#intro" class="dropbtn">Home</a></li>
 <li>
-<button type="button" class="dropbtn" id="menuBtn" aria-expanded="false" aria-controls="myDropdown">Ricette ▼</button>
-<div class="dropdown-content" id="myDropdown">
+<details id="ricetteMenu">
+<summary class="dropbtn">Ricette ▼</summary>
+<div class="dropdown-content">
 <a href="#crostini">Crostini Toscani</a>
 <a href="#pasta-fresca">Pasta Fresca</a>
 <a href="#brodo">Brodo Vegetale</a>
@@ -63,6 +66,7 @@ footer{text-align:center;padding:3rem 1rem;background:var(--bg-dark)}
 <a href="#impanate">Impanate Siciliane</a>
 <a href="#spezzatino">Spezzatino con Patate</a>
 </div>
+</details>
 </li>
 </ul>
 </nav>
@@ -70,7 +74,7 @@ footer{text-align:center;padding:3rem 1rem;background:var(--bg-dark)}
 <main>
 <section id="intro" class="intro-section">
 <h2>La Nostra Storia in Cucina</h2>
-<p>Benvenuti nel nostro ricettario digitale, un omaggio alle tradizioni culinarie che hanno caratterizzato i nostri Natali. L'ispirazione viene dalle ricette delle nonne, piatti semplici ma ricchi di storia bergamasca, toscana e siciliana.</p>
+<p>Benvenuti nel nostro ricettario digitale, un omaggio alle tradizioni culinarie che hanno caratterizzato i nostri Natali. L'ispirazione viene dalle ricette delle nonne, piatti semplici ma ricchi di storia toscana e siciliana.</p>
 <p>Ogni piatto è un ricordo, un profumo che evoca momenti felici intorno alla tavola.</p>
 </section>
 
@@ -303,18 +307,11 @@ footer{text-align:center;padding:3rem 1rem;background:var(--bg-dark)}
 <footer><p>&copy; 2026 Le Ricette dello S•T•E•L•F | Il sapore del Natale in famiglia</p></footer>
 
 <script>
-const btn = document.getElementById("menuBtn");
-const menu = document.getElementById("myDropdown");
-function setMenu(open) {
-  menu.classList.toggle("show", open);
-  btn.setAttribute("aria-expanded", open);
-}
-btn.addEventListener("click", e => {
-  e.stopPropagation();
-  setMenu(!menu.classList.contains("show"));
+const menu = document.getElementById("ricetteMenu");
+// Chiude il menu dopo la scelta o toccando fuori
+document.addEventListener("click", e => {
+  if (!e.target.closest("summary")) menu.open = false;
 });
-document.addEventListener("click", () => setMenu(false));
-document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 // Nasconde il riquadro se una foto non si carica
 document.querySelectorAll(".recipe-image img").forEach(img => {
   const hide = () => img.parentElement.style.display = "none";
