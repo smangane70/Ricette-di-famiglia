@@ -1,693 +1,326 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Le Ricette dello S•T•E•L•F - Tradizioni di Famiglia</title>
-
-<style>
-:root {
-    --primary: #8B4513;
-    --secondary: #A0522D;
-    --accent: #D2691E;
-    --bg-light: #FDF5E6;
-    --bg-dark: #F5DEB3;
-    --text-dark: #36454F;
-    --text-light: #FFFFFF;
-}
-
-* { box-sizing: border-box; }
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 85px;
-}
-
-body {
-    font-family: Georgia, serif;
-    line-height: 1.7;
-    margin: 0;
-    background: var(--bg-light);
-    color: var(--text-dark);
-}
-
-header {
-    background: var(--primary);
-    color: var(--text-light);
-    padding: 2rem 1rem;
-    text-align: center;
-}
-
-header h1 {
-    margin: 0;
-    font-size: 2.5rem;
-    font-family: 'Playfair Display', Georgia, serif;
-}
-
-header p { font-style: italic; }
-
-nav {
-    background: var(--secondary);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 2px 10px rgba(0,0,0,.2);
-}
-
-nav ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-}
-
-.nav-item { position: relative; }
-
-.dropbtn {
-    display: block;
-    color: white;
-    padding: 1rem 1.25rem;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 1rem;
-    cursor: pointer;
-    border: 0;
-    background: transparent;
-    font-family: inherit;
-}
-
-.dropbtn:hover { background: var(--accent); }
-
-.dropdown-content {
-    display: none;
-    position: absolute;
-    left: 0;
-    top: 100%;
-    background: rgba(255,255,255,.97);
-    min-width: 250px;
-    max-height: 70vh;
-    overflow-y: auto;
-    box-shadow: 0 8px 16px rgba(0,0,0,.2);
-    border-top: 3px solid var(--accent);
-}
-
-.show { display: block; }
-
-.dropdown-content a {
-    color: var(--text-dark);
-    padding: 10px 16px;
-    text-decoration: none;
-    display: block;
-    border-bottom: 1px solid rgba(0,0,0,.05);
-    font-weight: bold;
-}
-
-.dropdown-content a:hover {
-    background: var(--accent);
-    color: white;
-}
-
-main {
-    max-width: 1000px;
-    margin: 3rem auto;
-    padding: 0 1.25rem;
-}
-
-.intro-section {
-    background: var(--bg-dark);
-    padding: 2.5rem;
-    border-radius: 12px;
-    text-align: center;
-    margin-bottom: 4rem;
-}
-
-.recipe-card {
-    background: white;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0,0,0,.08);
-    margin-bottom: 3rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.75rem;
-    scroll-margin-top: 85px;
-}
-
-.recipe-image { flex: 1; }
-
-.recipe-image img {
-    width: 100%;
-    height: auto;
-    max-height: 400px;
-    border-radius: 8px;
-    object-fit: cover;
-    display: block;
-}
-
-.recipe-content { flex: 2; }
-
-.tag {
-    background: var(--accent);
-    color: white;
-    padding: .3rem .8rem;
-    border-radius: 4px;
-    font-size: .8rem;
-    text-transform: uppercase;
-    font-weight: bold;
-    display: inline-block;
-    margin-bottom: 1rem;
-}
-
-h2 {
-    color: var(--primary);
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 2.1rem;
-    margin-top: 0;
-    border-bottom: 2px solid var(--bg-dark);
-    padding-bottom: 10px;
-}
-
-h3 {
-    color: var(--secondary);
-    margin-top: 1.5rem;
-    border-bottom: 1px dashed var(--bg-dark);
-}
-
-ul, ol { padding-left: 1.3rem; }
-li { margin-bottom: .45rem; }
-
-.recipe-meta {
-    background: #fff8ed;
-    border-left: 4px solid var(--accent);
-    padding: .65rem 1rem;
-    margin: 1rem 0;
-    border-radius: 4px;
-}
-
-.source {
-    display: inline-block;
-    margin-top: .75rem;
-    color: var(--secondary);
-    font-weight: bold;
-}
-
-footer {
-    text-align: center;
-    padding: 2.5rem 1rem;
-    background: var(--bg-dark);
-    margin-top: 5rem;
-}
-
-@media (min-width: 768px) {
-    .recipe-card { flex-direction: row; }
-    .recipe-card.reverse { flex-direction: row-reverse; }
-    .recipe-image { flex: 0 0 34%; }
-}
-
-@media (max-width: 600px) {
-    nav ul { justify-content: flex-start; }
-    .dropbtn { padding: .85rem 1rem; }
-    .dropdown-content {
-        position: fixed;
-        left: 0;
-        right: 0;
-        width: 100%;
-    }
-    main { margin: 1.5rem auto; padding: 0 .85rem; }
-    .intro-section, .recipe-card { padding: 1.25rem; }
-}
-</style>
-
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#8B4513;--secondary:#A0522D;--accent:#A9531A;--bg-light:#FDF5E6;--bg-dark:#F5DEB3;--text-dark:#36454F}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,serif;line-height:1.7;margin:0;background:var(--bg-light);color:var(--text-dark)}
+header{background:var(--primary);color:#fff;padding:2rem 1rem;text-align:center}
+header h1{margin:0;font-size:clamp(1.8rem,7vw,2.5rem);line-height:1.2;font-family:'Playfair Display',serif}
+header p{font-style:italic;margin-bottom:0}
+nav{background:var(--secondary);position:sticky;top:0;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+nav ul.menu{list-style:none;margin:0;padding:0;display:flex;justify-content:center}
+.menu>li{position:relative;margin:0}
+.dropbtn{display:block;color:#fff;padding:1rem 1.5rem;text-decoration:none;font:bold 1rem/1.7 Georgia,serif;cursor:pointer;border:0;background:none}
+.dropbtn:hover{background:var(--accent)}
+.dropdown-content{display:none;position:absolute;left:50%;transform:translateX(-50%);background:#fff;width:max-content;min-width:220px;max-width:90vw;max-height:70vh;overflow-y:auto;box-shadow:0 8px 16px rgba(0,0,0,.2);border-top:3px solid var(--accent)}
+.show{display:block}
+.dropdown-content a{color:var(--text-dark);padding:12px 16px;text-decoration:none;display:block;font-weight:bold;border-bottom:1px solid #eee}
+.dropdown-content a:hover,.dropdown-content a:focus{background:var(--accent);color:#fff}
+main{max-width:950px;margin:3rem auto;padding:0 1rem}
+.intro-section{background:var(--bg-dark);padding:2rem;border-radius:12px;text-align:center;margin-bottom:3rem;scroll-margin-top:80px}
+.recipe-card{background:#fff;padding:clamp(1.25rem,5vw,2.5rem);border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.08);margin-bottom:3rem;display:flex;flex-direction:column;gap:2rem;scroll-margin-top:80px}
+.recipe-image img{width:100%;max-height:400px;border-radius:8px;object-fit:cover;display:block}
+.recipe-content{flex:2;min-width:0}
+.tag{background:var(--accent);color:#fff;padding:.2rem .8rem;border-radius:4px;font-size:.85rem;font-weight:bold;display:inline-block;margin-bottom:1rem}
+h2{color:var(--primary);font-family:'Playfair Display',serif;font-size:clamp(1.6rem,6vw,2.2rem);line-height:1.25;margin-top:0;border-bottom:2px solid var(--bg-dark);padding-bottom:10px}
+h3{color:var(--secondary);margin-top:1.5rem;border-bottom:1px dashed var(--bg-dark)}
+ul,ol{padding-left:1.2rem}
+li{margin-bottom:.5rem}
+details{margin-top:1.5rem;border-top:2px solid var(--bg-dark);padding-top:1rem}
+summary{cursor:pointer;font-weight:bold;color:var(--primary)}
+.fonte{font-size:.9rem;font-style:italic}
+a{color:var(--primary)}
+footer{text-align:center;padding:3rem 1rem;background:var(--bg-dark)}
+@media(min-width:768px){.recipe-card{flex-direction:row}.recipe-card.reverse{flex-direction:row-reverse}.recipe-image{flex:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
 
 <header>
-    <h1>Le Ricette dello S•T•E•L•F</h1>
-    <p>Sapori autentici, tramandati con amore</p>
+<h1>Le Ricette dello S•T•E•L•F</h1>
+<p>Sapori autentici, tramandati con amore</p>
 </header>
 
 <nav>
-    <ul>
-        <li class="nav-item">
-            <a href="#intro" class="dropbtn">Home</a>
-        </li>
-        <li class="nav-item">
-            <button class="dropbtn" id="recipeMenuButton"
-                    aria-expanded="false" onclick="toggleMenu(event)">
-                Ricette ▼
-            </button>
-            <div class="dropdown-content" id="myDropdown">
-                <a href="#crostini">Crostini Toscani</a>
-                <a href="#pasta-fresca">Pasta Fresca</a>
-                <a href="#ravioli">Ravioli Ricotta e Spinaci</a>
-                <a href="#brodo">Brodo Vegetale</a>
-                <a href="#lasagne">Lasagne al Forno</a>
-                <a href="#impanate">Impanate Siciliane</a>
-                <a href="#pizza-muddiata">Pizza Ammuddiata</a>
-                <a href="#spezzatino">Spezzatino con Patate</a>
-            </div>
-        </li>
-    </ul>
+<ul class="menu">
+<li><a href="#intro" class="dropbtn">Home</a></li>
+<li>
+<button type="button" class="dropbtn" id="menuBtn" aria-expanded="false" aria-controls="myDropdown">Ricette ▼</button>
+<div class="dropdown-content" id="myDropdown">
+<a href="#crostini">Crostini Toscani</a>
+<a href="#pasta-fresca">Pasta Fresca</a>
+<a href="#brodo">Brodo Vegetale</a>
+<a href="#ravioli">Ravioli Ricotta e Spinaci</a>
+<a href="#lasagne">Lasagne al Forno</a>
+<a href="#pizza">Pizza Muddiata</a>
+<a href="#impanate">Impanate Siciliane</a>
+<a href="#spezzatino">Spezzatino con Patate</a>
+</div>
+</li>
+</ul>
 </nav>
 
 <main>
-
 <section id="intro" class="intro-section">
-    <h2>La Nostra Storia in Cucina</h2>
-    <p>
-        Benvenuti nel nostro ricettario digitale, un omaggio alle tradizioni
-        culinarie che hanno caratterizzato i nostri Natali.
-        L'ispirazione viene dalle ricette delle nonne, piatti semplici
-        ma ricchi di storia toscana e siciliana.
-    </p>
-    <p>
-        Ogni piatto è un ricordo, un profumo che evoca momenti felici
-        intorno alla tavola.
-    </p>
+<h2>La Nostra Storia in Cucina</h2>
+<p>Benvenuti nel nostro ricettario digitale, un omaggio alle tradizioni culinarie che hanno caratterizzato i nostri Natali. L'ispirazione viene dalle ricette delle nonne, piatti semplici ma ricchi di storia bergamasca, toscana e siciliana.</p>
+<p>Ogni piatto è un ricordo, un profumo che evoca momenti felici intorno alla tavola.</p>
 </section>
-
-<!-- CROSTINI TOSCANI -->
 
 <section id="crostini" class="recipe-card">
-
-    <div class="recipe-image">
-        <img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=800&q=80"
-             alt="Crostini toscani" loading="lazy">
-    </div>
-
-    <div class="recipe-content">
-        <span class="tag">Antipasto · Toscana</span>
-
-        <h2>Crostini Toscani con Fegatini di Pollo</h2>
-
-        <h3>Ingredienti</h3>
-        <ul>
-            <li>380 g di fegatini di pollo</li>
-            <li>90 g di cipolla bianca</li>
-            <li>50 g di capperi sott'aceto</li>
-            <li>20 g di acciughe sott'olio</li>
-            <li>1 bicchiere di vino bianco</li>
-            <li>Olio extravergine d'oliva q.b.</li>
-            <li>Sale fino q.b.</li>
-            <li>Pane toscano a fette</li>
-        </ul>
-
-        <h3>Procedimento</h3>
-        <ol>
-            <li>Pulire i fegatini eliminando eventuali parti non desiderate.</li>
-            <li>Tritare finemente la cipolla.</li>
-            <li>Scaldare l'olio in una pentola e aggiungere la cipolla.</li>
-            <li>Unire i fegatini e rosolarli brevemente.</li>
-            <li>Aggiungere il sale e sfumare con il vino bianco.</li>
-            <li>Proseguire la cottura fino a completa cottura dei fegatini.</li>
-            <li>Aggiungere capperi e acciughe e cuocere ancora un minuto.</li>
-            <li>Frullare il composto fino a ottenere un paté della consistenza desiderata.</li>
-            <li>Spalmare sui crostini di pane tostato e servire.</li>
-        </ol>
-
-        <a class="source" href="https://blog.giallozafferano.it/nutellaandfriends/crostini-toscani-con-fegatini-di-pollo/"
-           target="_blank" rel="noopener noreferrer">Ricetta originale</a>
-    </div>
+<div class="recipe-image"><img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=800&q=80" alt="Crostini Toscani"></div>
+<div class="recipe-content">
+<span class="tag">Antipasto</span>
+<h2>Crostini Toscani (Crostini Neri)</h2>
+<h3>Ingredienti</h3>
+<ul>
+<li>500g di fegatini di pollo</li>
+<li>1 cipolla piccola, 1 carota, 1 gambo di sedano</li>
+<li>2 acciughe dissalate, 1 cucchiaio di capperi sotto sale</li>
+<li>1/2 bicchiere di Vin Santo (o vino bianco secco)</li>
+<li>Brodo di carne q.b., olio EVO, burro, sale e pepe</li>
+<li>Pane toscano "sciocco" (senza sale)</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Pulire i fegatini e tritarli grossolanamente.</li>
+<li>Fare un soffritto finissimo con cipolla, carota e sedano in olio EVO.</li>
+<li>Aggiungere i fegatini, rosolarli e sfumare con il Vin Santo.</li>
+<li>Cuocere per 15-20 minuti aggiungendo brodo all'occorrenza.</li>
+<li>Aggiungere capperi e acciughe, poi passare tutto al passaverdure.</li>
+<li>Mantecare con una noce di burro e servire su pane toscano tostato.</li>
+</ol>
+<details>
+<summary>Variante veloce (5 porzioni)</summary>
+<h3>Ingredienti</h3>
+<ul>
+<li>380g di fegatini di pollo, 90g di cipolla bianca</li>
+<li>50g di capperi sott'aceto, 20g di acciughe sott'olio</li>
+<li>1 bicchiere di vino bianco, olio EVO, sale</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Appassire la cipolla tritata nell'olio a fuoco basso.</li>
+<li>Unire i fegatini, rosolarli, salare e versare il vino.</li>
+<li>Cuocere finché non sono più rosa all'interno.</li>
+<li>Aggiungere capperi e acciughe e cuocere ancora un minuto.</li>
+<li>Frullare per pochi secondi e spalmare sul pane.</li>
+</ol>
+<p class="fonte">Adattata da <a href="https://blog.giallozafferano.it/nutellaandfriends/crostini-toscani-con-fegatini-di-pollo/" target="_blank" rel="noopener">Nutella and Friends</a></p>
+</details>
+</div>
 </section>
-
-<!-- PASTA FRESCA -->
 
 <section id="pasta-fresca" class="recipe-card reverse">
-
-    <div class="recipe-image">
-        <img src="https://images.unsplash.com/photo-1556761223-4c4282c73f77?auto=format&fit=crop&w=800&q=80"
-             alt="Pasta fresca" loading="lazy">
-    </div>
-
-    <div class="recipe-content">
-        <span class="tag">Base</span>
-
-        <h2>Pasta Fresca all'Uovo</h2>
-
-        <h3>Ingredienti</h3>
-        <ul>
-            <li>400 g di farina 00</li>
-            <li>4 uova grandi</li>
-            <li>Un pizzico di sale</li>
-        </ul>
-
-        <h3>Procedimento</h3>
-        <ol>
-            <li>Disporre la farina a fontana e rompere le uova al centro.</li>
-            <li>Aggiungere il sale e incorporare gradualmente la farina.</li>
-            <li>Impastare energicamente per 10-15 minuti.</li>
-            <li>Ottenere un panetto liscio ed elastico.</li>
-            <li>Avvolgere e lasciare riposare per 30 minuti.</li>
-            <li>Stendere la pasta e utilizzarla per la preparazione desiderata.</li>
-        </ol>
-    </div>
+<div class="recipe-image"><img src="https://images.unsplash.com/photo-1556761223-4c4282c73f77?auto=format&fit=crop&w=800&q=80" alt="Pasta Fresca"></div>
+<div class="recipe-content">
+<span class="tag">Base</span>
+<h2>Pasta Fresca all'Uovo</h2>
+<h3>Ingredienti</h3>
+<ul>
+<li>400g di farina "00"</li>
+<li>4 uova grandi (a temperatura ambiente)</li>
+<li>Un pizzico di sale</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Creare la fontana di farina e rompere le uova al centro.</li>
+<li>Incorporare gradualmente la farina partendo dall'interno.</li>
+<li>Impastare energicamente per 10-15 minuti finché non è liscia ed elastica.</li>
+<li>Far riposare coperta per 30 minuti prima di stenderla.</li>
+</ol>
+</div>
 </section>
-
-<!-- RAVIOLI -->
-
-<section id="ravioli" class="recipe-card">
-
-    <div class="recipe-image">
-        <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80"
-             alt="Ravioli fatti in casa" loading="lazy">
-    </div>
-
-    <div class="recipe-content">
-        <span class="tag">Primo Piatto</span>
-
-        <h2>Ravioli di Ricotta e Spinaci al Ragù</h2>
-
-        <h3>Ingredienti per la sfoglia</h3>
-        <ul>
-            <li>150 g di farina 0</li>
-            <li>150 g di semola rimacinata di grano duro</li>
-            <li>3 uova</li>
-            <li>Un pizzico di sale</li>
-            <li>Acqua q.b. se necessaria</li>
-        </ul>
-
-        <h3>Ingredienti per il ripieno</h3>
-        <ul>
-            <li>300 g di ricotta ben scolata</li>
-            <li>100 g di spinaci già cotti e strizzati</li>
-            <li>60 g di Parmigiano grattugiato</li>
-            <li>Noce moscata q.b.</li>
-            <li>Sale q.b.</li>
-            <li>Maggiorana e timo a piacere</li>
-        </ul>
-
-        <h3>Ingredienti per il ragù</h3>
-        <ul>
-            <li>500 g di carne macinata mista</li>
-            <li>1 cipolla</li>
-            <li>1 carota</li>
-            <li>Mezza costa di sedano</li>
-            <li>750 ml di passata di pomodoro</li>
-            <li>1 cucchiaio di concentrato di pomodoro</li>
-            <li>Mezzo bicchiere di vino</li>
-            <li>Olio EVO, sale e pepe</li>
-        </ul>
-
-        <h3>Procedimento</h3>
-        <ol>
-            <li>Mescolare le farine, aggiungere le uova e il sale.</li>
-            <li>Impastare fino a ottenere un panetto liscio e compatto.</li>
-            <li>Avvolgere l'impasto e lasciarlo riposare per 30 minuti.</li>
-            <li>Lessare gli spinaci, scolarli e strizzarli molto bene.</li>
-            <li>Tritare gli spinaci e unirli alla ricotta.</li>
-            <li>Aggiungere Parmigiano, noce moscata, sale ed erbe aromatiche.</li>
-            <li>Stendere la pasta in sfoglie sottili.</li>
-            <li>Distribuire piccole quantità di ripieno sulla sfoglia.</li>
-            <li>Ricoprire con un'altra sfoglia, premere intorno al ripieno eliminando l'aria e sigillare.</li>
-            <li>Tagliare i ravioli con una rotella e sistemarli su un piano infarinato.</li>
-            <li>Per il ragù, tritare cipolla, carota e sedano.</li>
-            <li>Far soffriggere gli odori in olio extravergine d'oliva.</li>
-            <li>Aggiungere la carne macinata e rosolare bene.</li>
-            <li>Sfumare con il vino e aggiungere il concentrato di pomodoro.</li>
-            <li>Unire la passata, salare e pepare.</li>
-            <li>Cuocere a fuoco basso per 2-3 ore, aggiungendo poca acqua se necessario.</li>
-            <li>Lessare i ravioli in acqua salata per circa 2-3 minuti.</li>
-            <li>Scolarli delicatamente e condirli con il ragù.</li>
-        </ol>
-
-        <a class="source" href="https://blog.giallozafferano.it/gustoamoreefantasie/ricetta-ravioli-di-ricotta-spinaci-al-ragu/"
-           target="_blank" rel="noopener noreferrer">Ricetta originale</a>
-    </div>
-</section>
-
-<!-- BRODO -->
 
 <section id="brodo" class="recipe-card">
-
-    <div class="recipe-image">
-        <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80"
-             alt="Brodo vegetale" loading="lazy">
-    </div>
-
-    <div class="recipe-content">
-        <span class="tag">Base</span>
-
-        <h2>Brodo Vegetale della Nonna</h2>
-
-        <h3>Ingredienti</h3>
-        <ul>
-            <li>2 carote</li>
-            <li>2 gambi di sedano</li>
-            <li>1 cipolla grande</li>
-            <li>2 pomodori maturi</li>
-            <li>1 patata piccola</li>
-            <li>Prezzemolo, alloro e pepe nero</li>
-            <li>Sale grosso</li>
-            <li>2-3 litri d'acqua fredda</li>
-        </ul>
-
-        <h3>Procedimento</h3>
-        <ol>
-            <li>Lavare e tagliare grossolanamente tutte le verdure.</li>
-            <li>Metterle in una pentola con acqua fredda e aromi.</li>
-            <li>Portare a bollore e abbassare la fiamma.</li>
-            <li>Lasciare sobbollire per almeno un'ora.</li>
-            <li>Filtrare il brodo e regolare di sale.</li>
-        </ol>
-    </div>
+<div class="recipe-image"><img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80" alt="Brodo Vegetale"></div>
+<div class="recipe-content">
+<span class="tag">Base</span>
+<h2>Brodo Vegetale della Nonna</h2>
+<h3>Ingredienti</h3>
+<ul>
+<li>2 carote, 2 gambi di sedano, 1 cipolla grande</li>
+<li>2 pomodori maturi, 1 patata piccola</li>
+<li>Prezzemolo, alloro, pepe nero, sale grosso</li>
+<li>2-3 litri d'acqua fredda</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Mettere le verdure a pezzi grossi in una pentola con acqua fredda.</li>
+<li>Portare a bollore e far sobbollire per almeno 1 ora.</li>
+<li>Filtrare il brodo schiacciando leggermente le verdure.</li>
+</ol>
+</div>
 </section>
 
-<!-- LASAGNE -->
+<section id="ravioli" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Primo Piatto</span>
+<h2>Ravioli di Ricotta e Spinaci al Ragù</h2>
+<p>Per 4-6 persone.</p>
+<h3>Sfoglia</h3>
+<ul>
+<li>150g di farina 0, 150g di semola rimacinata</li>
+<li>3 uova, un pizzico di sale, acqua q.b.</li>
+</ul>
+<h3>Ripieno</h3>
+<ul>
+<li>300g di ricotta ben scolata, 100g di spinaci (peso da cotti)</li>
+<li>60g di Parmigiano Reggiano, noce moscata, sale</li>
+<li>Maggiorana e timo (facoltativo)</li>
+</ul>
+<h3>Ragù</h3>
+<ul>
+<li>500g di macinato misto manzo e maiale</li>
+<li>1 cipolla dorata, 1 carota, mezza costa di sedano</li>
+<li>750ml di passata, 1 cucchiaio di concentrato</li>
+<li>Mezzo bicchiere di vino, olio EVO, sale e pepe</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li><strong>Ragù:</strong> soffriggere il trito di verdure, rosolare bene la carne e sfumare col vino.</li>
+<li>Unire concentrato, passata, sale e pepe. Cuocere 2-3 ore a fuoco bassissimo, quasi coperto, allungando con poca acqua se serve.</li>
+<li><strong>Sfoglia:</strong> impastare farine, uova, sale e l'acqua necessaria. Far riposare coperto 30 minuti.</li>
+<li><strong>Ripieno:</strong> lessare gli spinaci, strizzarli molto bene, tritarli e mescolarli con ricotta, Parmigiano e aromi.</li>
+<li>Tirare la sfoglia sottile, distribuire il ripieno a mucchietti distanziati di 2-3 cm, coprire con altra sfoglia, far uscire l'aria e tagliare con la rotella.</li>
+<li>Lessare in acqua salata per 2-3 minuti, scolare con la schiumarola e condire delicatamente nel ragù.</li>
+</ol>
+<p class="fonte">Adattata da <a href="https://blog.giallozafferano.it/gustoamoreefantasie/ricetta-ravioli-di-ricotta-spinaci-al-ragu/" target="_blank" rel="noopener">Gusto Amore e Fantasie di Angie</a></p>
+</div>
+</section>
 
 <section id="lasagne" class="recipe-card reverse">
-
-    <div class="recipe-image">
-        <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80"
-             alt="Lasagne al forno" loading="lazy">
-    </div>
-
-    <div class="recipe-content">
-        <span class="tag">Primo Piatto</span>
-
-        <h2>Lasagne al Forno</h2>
-
-        <h3>Ingredienti</h3>
-        <ul>
-            <li>Sfoglie di pasta fresca</li>
-            <li>100 g di Parmigiano</li>
-            <li><strong>Ragù:</strong> 300 g carne trita, odori, 400 g passata, vino rosso.</li>
-            <li><strong>Besciamella:</strong> 50 g burro, 50 g farina, 500 ml latte, noce moscata.</li>
-        </ul>
-
-        <h3>Procedimento</h3>
-        <ol>
-            <li>Preparare il ragù con soffritto, carne, vino e passata.</li>
-            <li>Cuocere lentamente per almeno 2 ore.</li>
-            <li>Sciogliere il burro in un pentolino e incorporare la farina.</li>
-            <li>Aggiungere gradualmente il latte caldo mescolando fino ad addensamento.</li>
-            <li>Insaporire con noce moscata.</li>
-            <li>Assemblare a strati besciamella, pasta, ragù e Parmigiano.</li>
-            <li>Infornare a 180 °C per 30-40 minuti.</li>
-            <li>Lasciare riposare qualche minuto prima di servire.</li>
-        </ol>
-    </div>
+<div class="recipe-image"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80" alt="Lasagne"></div>
+<div class="recipe-content">
+<span class="tag">Primo Piatto</span>
+<h2>Lasagne al Forno</h2>
+<h3>Ingredienti</h3>
+<ul>
+<li>Sfoglie di pasta fresca, 100g di Parmigiano</li>
+<li><strong>Ragù:</strong> 300g di carne trita, odori, 400g di passata, vino rosso</li>
+<li><strong>Besciamella:</strong> 50g di burro, 50g di farina, 500ml di latte, noce moscata</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Preparare il ragù con una cottura lenta di almeno 2 ore.</li>
+<li>Preparare la besciamella scaldando il latte e unendolo al roux di burro e farina.</li>
+<li>Assemblare a strati: besciamella, pasta, ragù e Parmigiano.</li>
+<li>Infornare a 180°C per circa 30-40 minuti.</li>
+</ol>
+</div>
 </section>
 
-<!-- IMPANATE -->
-
-<section id="impanate" class="recipe-card">
-
-    <div class="recipe-image">
-        <img src="https://images.unsplash.com/photo-1628191010210-a59de33e5941?auto=format&fit=crop&w=800&q=80"
-             alt="Impanate siciliane" loading="lazy">
-    </div>
-
-    <div class="recipe-content">
-        <span class="tag">Piatto Unico · Sicilia</span>
-
-        <h2>Impanate Siciliane con Cipolle e Salsiccia</h2>
-
-        <p class="recipe-meta">
-            Dosi: circa 5 impanate.
-            Cottura: circa 30 minuti a 180 °C.
-        </p>
-
-        <h3>Ingredienti per l'impasto</h3>
-        <ul>
-            <li>400 g di semola rimacinata di grano duro</li>
-            <li>200 g di acqua</li>
-            <li>8 g di lievito di birra fresco</li>
-            <li>30 g di olio extravergine d'oliva</li>
-            <li>5 g di sale</li>
-        </ul>
-
-        <h3>Ingredienti per il ripieno</h3>
-        <ul>
-            <li>1 kg di cipolle dorate</li>
-            <li>500 g di salsiccia</li>
-            <li>100 g di Parmigiano grattugiato</li>
-            <li>Prezzemolo</li>
-            <li>Olio EVO, sale e pepe</li>
-        </ul>
-
-        <h3>Procedimento</h3>
-        <ol>
-            <li>Sciogliere il lievito nell'acqua appena tiepida.</li>
-            <li>Unire semola, olio e sale.</li>
-            <li>Impastare fino a ottenere un composto liscio ed elastico.</li>
-            <li>Coprire e lasciare lievitare fino al raddoppio.</li>
-            <li>Sbucciare e affettare sottilmente le cipolle.</li>
-            <li>Cuocerle in padella con poco olio, sale e pepe a fiamma dolce.</li>
-            <li>Far evaporare completamente il liquido e lasciare raffreddare.</li>
-            <li>Eliminare il budello della salsiccia e sbriciolarla.</li>
-            <li>Dividere l'impasto in cinque palline e lasciarle riposare 15 minuti.</li>
-            <li>Stendere ogni pallina in un disco molto sottile.</li>
-            <li>Distribuire le cipolle, la salsiccia, il Parmigiano e il prezzemolo.</li>
-            <li>Ripiegare i lembi della pasta formando un rettangolo e sigillare bene.</li>
-            <li>Bucherellare la superficie con una forchetta.</li>
-            <li>Cuocere in forno statico preriscaldato a 180 °C per circa 30 minuti.</li>
-            <li>Far raffreddare su una griglia prima di servire.</li>
-        </ol>
-
-        <a class="source" href="https://blog.giallozafferano.it/ricettandocondany/ricetta-impanate-siciliane-con-cipolle-e-salsiccia/"
-           target="_blank" rel="noopener noreferrer">Ricetta originale</a>
-    </div>
+<section id="pizza" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Pane e Pizza</span>
+<h2>Pizza Muddiata Siciliana</h2>
+<p>Morbida sopra e croccante sotto, senza mozzarella.</p>
+<h3>Ingredienti</h3>
+<ul>
+<li>750g di farina di semola</li>
+<li>1 panetto di lievito di birra, sale</li>
+<li>3 cucchiai di olio EVO, più quello per la teglia</li>
+<li>Acqua tiepida (indicativamente 550-600ml, da regolare)</li>
+<li><strong>Condimento:</strong> salsa di pomodoro con sale e pepe, origano, olive nere, pecorino a piacere</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Impastare tutto in una ciotola grande fino a una consistenza molto morbida, quasi cremosa.</li>
+<li>Lavorare a lungo con la mano, sollevando l'impasto dal basso verso l'alto.</li>
+<li>Far raddoppiare in un luogo tiepido.</li>
+<li>Stendere con le mani unte in una teglia grande ben oliata.</li>
+<li>Condire e far lievitare ancora 15 minuti.</li>
+<li>Cuocere in forno caldissimo (circa 240°C) per 15-17 minuti.</li>
+</ol>
+<p class="fonte">Adattata da <a href="https://blog.giallozafferano.it/lauraricette/pizza-amuddiata-ricetta-sicilianalaura-in-cucina/" target="_blank" rel="noopener">Laura in cucina</a></p>
+</div>
 </section>
 
-<!-- PIZZA AMMUDDIATA -->
-
-<section id="pizza-muddiata" class="recipe-card reverse">
-
-    <div class="recipe-image">
-        <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=800&q=80"
-             alt="Pizza siciliana" loading="lazy">
-    </div>
-
-    <div class="recipe-content">
-        <span class="tag">Pizza · Sicilia</span>
-
-        <h2>Pizza Ammuddiata Siciliana</h2>
-
-        <p>
-            Una pizza tradizionale siciliana dalla consistenza molto morbida
-            e umida, con la base croccante. Nella versione proposta non
-            prevede mozzarella.
-        </p>
-
-        <h3>Ingredienti per l'impasto</h3>
-        <ul>
-            <li>750 g di farina di semola</li>
-            <li>1 panetto di lievito di birra</li>
-            <li>Acqua tiepida q.b.</li>
-            <li>3 cucchiai di olio extravergine d'oliva</li>
-            <li>Sale q.b.</li>
-        </ul>
-
-        <h3>Ingredienti per il condimento</h3>
-        <ul>
-            <li>Salsa di pomodoro condita</li>
-            <li>Origano q.b.</li>
-            <li>Olive nere q.b.</li>
-            <li>Pecorino grattugiato a piacere</li>
-        </ul>
-
-        <h3>Procedimento</h3>
-        <ol>
-            <li>Mettere la semola in una ciotola capiente.</li>
-            <li>Aggiungere il lievito sbriciolato, il sale e l'olio.</li>
-            <li>Versare gradualmente acqua tiepida fino a ottenere un impasto molto morbido, quasi cremoso.</li>
-            <li>Lavorare a lungo con una mano, sollevando ripetutamente l'impasto dal basso verso l'alto.</li>
-            <li>Coprire e lasciare lievitare fino al raddoppio.</li>
-            <li>Ungere abbondantemente una teglia con olio.</li>
-            <li>Trasferire l'impasto nella teglia con le mani unte e distribuirlo delicatamente.</li>
-            <li>Condire con salsa di pomodoro, olive nere e origano.</li>
-            <li>Aggiungere pecorino grattugiato a piacere.</li>
-            <li>Lasciare lievitare ancora per circa 15 minuti.</li>
-            <li>Cuocere in forno molto caldo per circa 15-17 minuti, controllando la doratura.</li>
-        </ol>
-
-        <a class="source" href="https://blog.giallozafferano.it/lauraricette/pizza-amuddiata-ricetta-sicilianalaura-in-cucina/"
-           target="_blank" rel="noopener noreferrer">Ricetta originale</a>
-    </div>
+<section id="impanate" class="recipe-card reverse">
+<div class="recipe-image"><img src="https://images.unsplash.com/photo-1628191010210-a59de33e5941?auto=format&fit=crop&w=800&q=80" alt="Impanate"></div>
+<div class="recipe-content">
+<span class="tag">Piatto Unico</span>
+<h2>Impanate Siciliane</h2>
+<h3>Ingredienti impasto</h3>
+<ul><li>500g di semola rimacinata, 250ml di acqua, 10g di lievito, sale</li></ul>
+<h3>Versioni</h3>
+<ul>
+<li><strong>Salsiccia e broccoli:</strong> broccoli saltati con aglio e peperoncino e salsiccia a pezzi.</li>
+<li><strong>Cipolla e patate:</strong> patate a fette sottili e cipolle stufate lungamente.</li>
+</ul>
+<p>Stendere la pasta sottile, farcire, chiudere a mezzaluna con il tipico "cornicione" e infornare finché dorate.</p>
+<details open>
+<summary>Cipolle e salsiccia (5 impanate)</summary>
+<h3>Impasto</h3>
+<ul><li>400g di semola rimacinata, 200g di acqua, 8g di lievito fresco, 30g di olio EVO, 5g di sale</li></ul>
+<h3>Ripieno</h3>
+<ul>
+<li>1kg di cipolle dorate, 500g di salsiccia</li>
+<li>100g di Parmigiano, prezzemolo, olio, sale e pepe</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Sciogliere il lievito nell'acqua tiepida, unire gli altri ingredienti e impastare fino a ottenere un panetto liscio. Far raddoppiare coperto.</li>
+<li>Stufare le cipolle affettate sottili, poi alzare la fiamma per asciugarle bene. Far raffreddare.</li>
+<li>Dividere l'impasto in 5 palline e farle riposare 15 minuti.</li>
+<li>Stendere dischi di circa 1mm, farcire con cipolle, salsiccia spellata e sbriciolata, Parmigiano e prezzemolo, lasciando il bordo libero.</li>
+<li>Ripiegare sopra e sotto, poi i lati, sigillando bene. Bucherellare con la forchetta.</li>
+<li>Cuocere in forno statico a 180°C per 30 minuti, controllando che la salsiccia sia cotta. Raffreddare su una griglia.</li>
+</ol>
+<p class="fonte">Adattata da <a href="https://blog.giallozafferano.it/ricettandocondany/ricetta-impanate-siciliane-con-cipolle-e-salsiccia/" target="_blank" rel="noopener">Ricettando con Dany</a></p>
+</details>
+</div>
 </section>
-
-<!-- SPEZZATINO -->
 
 <section id="spezzatino" class="recipe-card">
-
-    <div class="recipe-image">
-        <img src="https://images.unsplash.com/photo-1534939561126-855b8675edd7?auto=format&fit=crop&w=800&q=80"
-             alt="Spezzatino con patate" loading="lazy">
-    </div>
-
-    <div class="recipe-content">
-        <span class="tag">Secondo Piatto</span>
-
-        <h2>Spezzatino con Patate</h2>
-
-        <h3>Ingredienti</h3>
-        <ul>
-            <li>800 g di carne di manzo</li>
-            <li>500 g di patate</li>
-            <li>Cipolla, carota e sedano</li>
-            <li>Vino rosso</li>
-            <li>Passata di pomodoro</li>
-            <li>Brodo q.b.</li>
-            <li>Olio EVO, sale e pepe</li>
-        </ul>
-
-        <h3>Procedimento</h3>
-        <ol>
-            <li>Tagliare la carne a cubetti.</li>
-            <li>Rosolare la carne con gli odori tritati e l'olio.</li>
-            <li>Sfumare con il vino rosso.</li>
-            <li>Aggiungere la passata di pomodoro e il brodo.</li>
-            <li>Cuocere a fuoco bassissimo per circa un'ora e mezza.</li>
-            <li>Aggiungere le patate tagliate a cubetti.</li>
-            <li>Continuare la cottura finché carne e patate saranno morbide.</li>
-        </ol>
-    </div>
+<div class="recipe-image"><img src="https://images.unsplash.com/photo-1534939561126-855b8675edd7?auto=format&fit=crop&w=800&q=80" alt="Spezzatino"></div>
+<div class="recipe-content">
+<span class="tag">Secondo Piatto</span>
+<h2>Spezzatino con Patate</h2>
+<h3>Ingredienti</h3>
+<ul>
+<li>800g di carne di manzo, 500g di patate</li>
+<li>Cipolla, carota, sedano, vino rosso, passata di pomodoro, brodo</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Rosolare la carne a cubetti con gli odori.</li>
+<li>Sfumare col vino, aggiungere il pomodoro e il brodo.</li>
+<li>Cuocere a fuoco bassissimo per 1 ora e mezza.</li>
+<li>Aggiungere le patate a cubetti e finire la cottura finché la carne è tenerissima.</li>
+</ol>
+</div>
 </section>
-
 </main>
 
-<footer>
-    <p>&copy; 2026 Le Ricette dello S•T•E•L•F | Il sapore del Natale in famiglia</p>
-</footer>
+<footer><p>&copy; 2026 Le Ricette dello S•T•E•L•F | Il sapore del Natale in famiglia</p></footer>
 
 <script>
-const dropdown = document.getElementById("myDropdown");
-const menuButton = document.getElementById("recipeMenuButton");
-
-function toggleMenu(event) {
-    event.stopPropagation();
-
-    const isOpen = dropdown.classList.toggle("show");
-
-    menuButton.setAttribute("aria-expanded", String(isOpen));
+const btn = document.getElementById("menuBtn");
+const menu = document.getElementById("myDropdown");
+function setMenu(open) {
+  menu.classList.toggle("show", open);
+  btn.setAttribute("aria-expanded", open);
 }
-
-function forceClose() {
-    dropdown.classList.remove("show");
-    menuButton.setAttribute("aria-expanded", "false");
-}
-
-document.addEventListener("click", function(event) {
-    if (!event.target.closest(".nav-item")) {
-        forceClose();
-    }
+btn.addEventListener("click", e => {
+  e.stopPropagation();
+  setMenu(!menu.classList.contains("show"));
 });
-
-dropdown.querySelectorAll("a").forEach(function(link) {
-    link.addEventListener("click", forceClose);
-});
-
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-        forceClose();
-        menuButton.focus();
-    }
+document.addEventListener("click", () => setMenu(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+// Nasconde il riquadro se una foto non si carica
+document.querySelectorAll(".recipe-image img").forEach(img => {
+  const hide = () => img.parentElement.style.display = "none";
+  img.addEventListener("error", hide);
+  if (img.complete && !img.naturalWidth) hide();
 });
 </script>
-
 </body>
 </html>
