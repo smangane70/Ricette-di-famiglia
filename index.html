@@ -72,9 +72,9 @@
         .dropdown-content {
             display: none;
             position: absolute;
-            background-color: rgba(255, 255, 255, 0.9);
+            background-color: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(8px);
-            min-width: 220px;
+            min-width: 240px;
             box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
             z-index: 1001;
             border-top: 3px solid var(--accent);
@@ -172,10 +172,12 @@
             <button class="dropbtn" onclick="toggleMenu(event)">Ricette ▼</button>
             <div class="dropdown-content" id="myDropdown">
                 <a href="#crostini" onclick="forceClose()">Crostini Toscani</a>
+                <a href="#pizza-muddiata" onclick="forceClose()">Pizza "Muddiata" Siciliana</a>
+                <a href="#impanate" onclick="forceClose()">Impanate Cipolle e Salsiccia</a>
+                <a href="#ravioli" onclick="forceClose()">Ravioli Ricotta e Spinaci al Ragù</a>
                 <a href="#pasta-fresca" onclick="forceClose()">Pasta Fresca</a>
                 <a href="#brodo" onclick="forceClose()">Brodo Vegetale</a>
                 <a href="#lasagne" onclick="forceClose()">Lasagne al Forno</a>
-                <a href="#impanate" onclick="forceClose()">Impanate Siciliane</a>
                 <a href="#spezzatino" onclick="forceClose()">Spezzatino con Patate</a>
             </div>
         </li>
@@ -191,170 +193,65 @@
 
     <section id="crostini" class="recipe-card">
         <div class="recipe-image">
-            <img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=800&q=80" alt="Crostini Toscani">
+            <img src="https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=800&q=80" alt="Crostini Toscani con fegatini di pollo">
         </div>
         <div class="recipe-content">
             <span class="tag">Antipasto</span>
-            <h2>Crostini Toscani (Crostini Neri)</h2>
-            <h3>Ingredienti</h3>
+            <h2>Crostini Toscani con Fegatini di Pollo</h2>
+            <h3>Ingredienti (5 porzioni)</h3>
             <ul>
-                <li>500g di fegatini di pollo</li>
-                <li>1 cipolla piccola, 1 carota, 1 gambo di sedano</li>
-                <li>2 acciughe dissalate, 1 cucchiaio di capperi sotto sale</li>
-                <li>1/2 bicchiere di Vin Santo (o vino bianco secco)</li>
-                <li>Brodo di carne q.b., Olio EVO, Burro, Sale e Pepe</li>
-                <li>Pane toscano "sciocco" (senza sale)</li>
+                <li>380 g di fegatini di pollo (eventualmente misti ai cuori)</li>
+                <li>90 g di cipolla bianca</li>
+                <li>50 g di capperi sott'aceto</li>
+                <li>20 g di acciughe sott'olio</li>
+                <li>1 bicchiere di vino bianco</li>
+                <li>Olio extravergine d'oliva e sale fino q.b.</li>
+                <li>Pane toscano per servire</li>
             </ul>
             <h3>Procedimento</h3>
             <ol>
-                <li>Pulire i fegatini e tritarli grossolanamente.</li>
-                <li>Fare un soffritto finissimo con cipolla, carota e sedano in olio EVO.</li>
-                <li>Aggiungere i fegatini, rosolarli e sfumare con il Vin Santo.</li>
-                <li>Cuocere per 15-20 minuti aggiungendo brodo all'occorrenza.</li>
-                <li>Aggiungere capperi e acciughe, poi passare tutto al passaverdure.</li>
-                <li>Mantecare con una noce di burro e servire su pane toscano tostato.</li>
+                <li>Scaldare un po' d'olio extravergine d'oliva in una pentola a fuoco basso e aggiungere la cipolla tagliata a piccoli pezzetti, facendola impregnare bene d'olio.</li>
+                <li>Aggiungere i fegatini (e i cuori) di pollo e far rosolare per circa 30 secondi.</li>
+                <li>Quando iniziano a cambiare colore, salare e versare il bicchiere di vino bianco, mescolando con un cucchiaio di legno.</li>
+                <li>A fine cottura unire i capperi e le acciughe e lasciar cuocere ancora per 1 minuto.</li>
+                <li>Trasferire il composto in un frullatore (o usare un mixer a immersione) e frullare per 3–4 secondi al massimo fino a ottenere un paté cremoso.</li>
+                <li>Servire caldo o tiepido sulle fette di pane tostato.</li>
             </ol>
         </div>
     </section>
 
-    <section id="pasta-fresca" class="recipe-card reverse">
+    <section id="pizza-muddiata" class="recipe-card reverse">
         <div class="recipe-image">
-            <img src="https://images.unsplash.com/photo-1556761223-4c4282c73f77?auto=format&fit=crop&w=800&q=80" alt="Pasta Fresca">
+            <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80" alt="Pizza Muddiata Siciliana con pomodoro e olive nere">
         </div>
         <div class="recipe-content">
-            <span class="tag">Base</span>
-            <h2>Pasta Fresca all'Uovo</h2>
+            <span class="tag">Piatto Unico / Lievitato</span>
+            <h2>Pizza "Muddiata" Siciliana</h2>
             <h3>Ingredienti</h3>
             <ul>
-                <li>400g di farina "00"</li>
-                <li>4 uova grandi (a temperatura ambiente)</li>
-                <li>Un pizzico di sale</li>
+                <li><strong>Impasto:</strong> 750 g di farina di semola, 1 panetto di lievito di birra fresco, 3 cucchiai di olio extravergine d'oliva (+ q.b. per la teglia), sale, acqua tiepida q.b.</li>
+                <li><strong>Condimento:</strong> salsa di pomodoro condita con sale e un pizzico di pepe, origano, olive nere, pecorino grattugiato a piacere.</li>
             </ul>
             <h3>Procedimento</h3>
             <ol>
-                <li>Creare la fontana di farina e rompere le uova al centro.</li>
-                <li>Incorporare gradualmente la farina partendo dall'interno.</li>
-                <li>Impastare energicamente per 10-15 minuti finché non è liscia ed elastica.</li>
-                <li>Far riposare coperta per 30 minuti prima di stenderla.</li>
-            </ol>
-        </div>
-    </section>
-
-    <section id="brodo" class="recipe-card">
-        <div class="recipe-image">
-            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80" alt="Brodo Vegetale">
-        </div>
-        <div class="recipe-content">
-            <span class="tag">Base</span>
-            <h2>Brodo Vegetale della Nonna</h2>
-            <h3>Ingredienti</h3>
-            <ul>
-                <li>2 carote, 2 gambi di sedano, 1 cipolla grande</li>
-                <li>2 pomodori maturi, 1 patata piccola</li>
-                <li>Prezzemolo, alloro, pepe nero, sale grosso</li>
-                <li>2-3 litri d'acqua fredda</li>
-            </ul>
-            <h3>Procedimento</h3>
-            <ol>
-                <li>Mettere le verdure a pezzi grossi in una pentola con acqua fredda.</li>
-                <li>Portare a bollore e far sobbollire per almeno 1 ora.</li>
-                <li>Filtrare il brodo schiacciando leggermente le verdure.</li>
-            </ol>
-        </div>
-    </section>
-
-    <section id="lasagne" class="recipe-card reverse">
-        <div class="recipe-image">
-            <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80" alt="Lasagne">
-        </div>
-        <div class="recipe-content">
-            <span class="tag">Primo Piatto</span>
-            <h2>Lasagne al Forno</h2>
-            <h3>Ingredienti</h3>
-            <ul>
-                <li>Sfoglie di pasta fresca, 100g Parmigiano</li>
-                <li><strong>Ragù:</strong> 300g carne trita, odori, 400g passata, vino rosso.</li>
-                <li><strong>Besciamella:</strong> 50g burro, 50g farina, 500ml latte, noce moscata.</li>
-            </ul>
-            <h3>Procedimento</h3>
-            <ol>
-                <li>Preparare il ragù con una cottura lenta di almeno 2 ore.</li>
-                <li>Preparare la besciamella scaldando il latte e unendolo al roux di burro e farina.</li>
-                <li>Assemblare a strati: besciamella, pasta, ragù e parmigiano.</li>
-                <li>Infornare a 180°C per circa 30-40 minuti.</li>
+                <li>In una ciotola grande impastare la semola, il lievito sciolto in acqua tiepida, l'olio e il sale fino a ottenere una crema dalla consistenza molto morbida.</li>
+                <li>Lavorare a lungo l'impasto con la mano facendo movimenti dal basso verso l'alto, prendendo l'impasto con le dita e sollevandolo.</li>
+                <li>Lasciar lievitare in un luogo tiepido finché raddoppia di volume.</li>
+                <li>Ungere generosamente con l'olio una teglia grande e stendere l'impasto tirandolo con le mani unte.</li>
+                <li>Distribuire sopra la salsa di pomodoro condita, le olive nere e l'origano. Lasciar lievitare ancora per 15 minuti.</li>
+                <li>Cuocere in forno caldissimo per circa 15–17 minuti e completare a piacere con una spolverata di pecorino.</li>
             </ol>
         </div>
     </section>
 
     <section id="impanate" class="recipe-card">
         <div class="recipe-image">
-            <img src="https://images.unsplash.com/photo-1628191010210-a59de33e5941?auto=format&fit=crop&w=800&q=80" alt="Impanate">
+            <img src="https://images.unsplash.com/photo-1628191010210-a59de33e5941?auto=format&fit=crop&w=800&q=80" alt="Impanate Siciliane con cipolle e salsiccia">
         </div>
         <div class="recipe-content">
             <span class="tag">Piatto Unico</span>
-            <h2>Impanate Siciliane</h2>
-            <h3>Ingredienti Impasto</h3>
+            <h2>Impanate Siciliane con Cipolle e Salsiccia</h2>
+            <h3>Ingredienti (5 porzioni)</h3>
             <ul>
-                <li>500g farina di grano duro rimacinata, 250ml acqua, 10g lievito, sale.</li>
-            </ul>
-            <h3>Versioni</h3>
-            <ul>
-                <li><strong>Salsiccia e Broccoli:</strong> broccoli saltati con aglio e peperoncino e salsiccia a pezzi.</li>
-                <li><strong>Cipolla e Patate:</strong> patate a fette sottili e cipolle stufate lungamente.</li>
-            </ul>
-            <p>Stendere la pasta sottile, farcire, chiudere a mezzaluna con il tipico "cornicione" e infornare finché dorate.</p>
-        </div>
-    </section>
-
-    <section id="spezzatino" class="recipe-card reverse">
-        <div class="recipe-image">
-            <img src="https://images.unsplash.com/photo-1534939561126-855b8675edd7?auto=format&fit=crop&w=800&q=80" alt="Spezzatino">
-        </div>
-        <div class="recipe-content">
-            <span class="tag">Secondo Piatto</span>
-            <h2>Spezzatino con Patate</h2>
-            <h3>Ingredienti</h3>
-            <ul>
-                <li>800g carne di manzo, 500g patate</li>
-                <li>Cipolla, carota, sedano, vino rosso, passata di pomodoro, brodo.</li>
-            </ul>
-            <h3>Procedimento</h3>
-            <ol>
-                <li>Rosolare la carne a cubetti con gli odori.</li>
-                <li>Sfumare col vino, aggiungere il pomodoro e il brodo.</li>
-                <li>Cuocere a fuoco bassissimo per 1 ora e mezza.</li>
-                <li>Aggiungere le patate a cubetti e finire la cottura finché la carne è tenerissima.</li>
-            </ol>
-        </div>
-    </section>
-</main>
-
-<footer>
-    <p>&copy; 2025 Le Ricette dello S•T•E•L•F | Il sapore del Natale in famiglia</p>
-</footer>
-
-<script>
-    function toggleMenu(event) {
-        event.stopPropagation();
-        document.getElementById("myDropdown").classList.toggle("show");
-    }
-
-    function forceClose() {
-        document.getElementById("myDropdown").classList.remove("show");
-    }
-
-    window.onclick = function(event) {
-        if (!event.target.matches('.dropbtn')) {
-            var dropdowns = document.getElementsByClassName("dropdown-content");
-            for (var i = 0; i < dropdowns.length; i++) {
-                var openDropdown = dropdowns[i];
-                if (openDropdown.classList.contains('show')) {
-                    openDropdown.classList.remove('show');
-                }
-            }
-        }
-    }
-</script>
-
-</body>
-</html>
+                <li><strong>Impasto:</strong> 400 g di semola rimacinata di grano duro, 200 g di acqua, 8 g di lievito di birra fresco, 30 g di olio extravergine d'oliva, 5 g di sale.</li>
+                <li><strong>Ripieno:</strong> 1 kg di cipolle dorate, 500 g di salsiccia, 100 g di parmigiano grattugiato, 1 mazzetto
