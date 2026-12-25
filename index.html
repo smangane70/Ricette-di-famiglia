@@ -44,6 +44,19 @@ li{margin-bottom:.5rem}
 .foto-natale summary::-webkit-details-marker{display:none}
 .galleria{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.6rem;margin-top:1rem}
 .galleria img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.visore{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#111;color:#fff;overflow:hidden}
+.visore::backdrop{background:#111}
+.pista{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.pista::-webkit-scrollbar{display:none}
+.pista figure{flex:0 0 100%;height:100%;margin:0;padding:3.5rem 0 1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;scroll-snap-align:center;scroll-snap-stop:always}
+.pista img{max-width:100%;min-height:0;flex:0 1 auto;object-fit:contain}
+.pista figcaption{padding:0 1rem;text-align:center;font-style:italic}
+.visore button{position:absolute;z-index:1;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+.visore .chiudi{top:.4rem;right:.6rem}
+.visore .prec{left:.6rem;top:50%;margin-top:-22px}
+.visore .succ{right:.6rem;top:50%;margin-top:-22px}
+.visore button:disabled{visibility:hidden}
+.conta{position:absolute;top:1rem;left:1rem}
 .originale{margin:1.5rem 0 0;padding-top:1rem;border-top:2px solid var(--bg-dark);font-weight:bold}
 .copertina{width:200px;max-width:60%;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.2)}
 a{color:var(--primary)}
@@ -909,6 +922,70 @@ document.querySelectorAll(".recipe-image img").forEach(img => {
   img.addEventListener("error", hide);
   if (img.complete && !img.naturalWidth) hide();
 });
+// Visore: si scorre da una foto all'altra con il dito, le frecce o la tastiera
+const foto = [...document.querySelectorAll(".galleria a")];
+const visore = document.createElement("dialog");
+if (foto.length && visore.showModal) {
+  visore.className = "visore";
+  visore.setAttribute("aria-label", "Foto del Natale 2026");
+  visore.innerHTML = '<span class="conta"></span><button class="chiudi" aria-label="Chiudi">✕</button><button class="prec" aria-label="Foto precedente">‹</button><button class="succ" aria-label="Foto successiva">›</button><div class="pista"></div>';
+  document.body.append(visore);
+  const cerca = c => visore.querySelector(c);
+  const pista = cerca(".pista");
+  let attuale = 0;
+  foto.forEach(a => {
+    const f = document.createElement("figure");
+    const img = document.createElement("img");
+    const testo = document.createElement("figcaption");
+    img.alt = testo.textContent = a.querySelector("img").alt;
+    f.append(img, testo);
+    pista.append(f);
+  });
+  const carica = i => {
+    const img = pista.children[i]?.querySelector("img");
+    if (img && !img.src) img.src = foto[i].href;
+  };
+  const aggiorna = i => {
+    attuale = i;
+    [i, i + 1, i - 1].forEach(carica);
+    cerca(".conta").textContent = (i + 1) + " / " + foto.length;
+    cerca(".prec").disabled = i === 0;
+    cerca(".succ").disabled = i === foto.length - 1;
+  };
+  const vai = (i, modo) => {
+    if (i < 0 || i >= foto.length) return;
+    pista.scrollTo({left: i * pista.clientWidth, behavior: modo});
+    aggiorna(i);
+  };
+  const lento = matchMedia("(prefers-reduced-motion:reduce)").matches ? "instant" : "smooth";
+  let attesa;
+  pista.addEventListener("scroll", () => {
+    clearTimeout(attesa);
+    attesa = setTimeout(() => aggiorna(Math.round(pista.scrollLeft / pista.clientWidth)), 80);
+  });
+  // Girando il telefono si resta sulla stessa foto
+  addEventListener("resize", () => { if (visore.open) vai(attuale, "instant"); });
+  foto.forEach((a, i) => a.addEventListener("click", e => {
+    e.preventDefault();
+    visore.showModal();
+    document.documentElement.style.overflow = "hidden";
+    history.pushState({visore: true}, "");
+    vai(i, "instant");
+  }));
+  // Anche il tasto Indietro chiude il visore
+  addEventListener("popstate", () => { if (visore.open) visore.close(); });
+  visore.addEventListener("close", () => {
+    document.documentElement.style.overflow = "";
+    if (history.state?.visore) history.back();
+  });
+  cerca(".chiudi").addEventListener("click", () => visore.close());
+  cerca(".prec").addEventListener("click", () => vai(attuale - 1, lento));
+  cerca(".succ").addEventListener("click", () => vai(attuale + 1, lento));
+  visore.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); vai(attuale - 1, lento); }
+    if (e.key === "ArrowRight") { e.preventDefault(); vai(attuale + 1, lento); }
+  });
+}
 </script>
 </body>
 </html>
