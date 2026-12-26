@@ -57,6 +57,11 @@ li{margin-bottom:.5rem}
 .visore .succ{right:.6rem;top:50%;margin-top:-22px}
 .visore button:disabled{visibility:hidden}
 .conta{position:absolute;top:1rem;left:1rem}
+.ricettario summary{color:var(--primary);background:var(--bg-light);padding:14px 16px;font-weight:bold;cursor:pointer;border-bottom:1px solid var(--bg-dark)}
+.ricettario summary::after{content:"+";float:right;margin-left:1rem}
+.ricettario[open] summary{background:var(--bg-dark);position:sticky;top:0}
+.ricettario[open] summary::after{content:"–"}
+.ricettario a{padding-left:28px}
 .originale{margin:1.5rem 0 0;padding-top:1rem;border-top:2px solid var(--bg-dark);font-weight:bold}
 .copertina{width:200px;max-width:60%;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.2)}
 a{color:var(--primary)}
@@ -78,23 +83,10 @@ footer{text-align:center;padding:3rem 1rem;background:var(--bg-dark)}
 <li><a href="#intro" class="dropbtn">Home</a></li>
 <li>
 <details class="tendina">
-<summary class="dropbtn">Ricette ▼</summary>
+<summary class="dropbtn">Ricettari ▼</summary>
 <div class="dropdown-content">
-<a href="#crostini">Crostini Toscani</a>
-<a href="#pasta-fresca">Pasta Fresca</a>
-<a href="#brodo">Brodo Vegetale</a>
-<a href="#ravioli">Ravioli Ricotta e Spinaci</a>
-<a href="#lasagne">Lasagne al Forno</a>
-<a href="#pizza">Pizza Muddiata</a>
-<a href="#impanate">Impanate Siciliane</a>
-<a href="#spezzatino">Spezzatino con Patate</a>
-</div>
-</details>
-</li>
-<li>
-<details class="tendina">
-<summary class="dropbtn">Nonna Maria ▼</summary>
-<div class="dropdown-content">
+<details class="ricettario" name="ricettari">
+<summary>Nonna Maria</summary>
 <a href="#nonna-maria">Il ricettario</a>
 <a href="#arancine">Arancine</a>
 <a href="#baccala">Baccalà alla Vicentina</a>
@@ -116,6 +108,63 @@ footer{text-align:center;padding:3rem 1rem;background:var(--bg-dark)}
 <a href="#pasticciotti">Pasticciotti</a>
 <a href="#pane">Pane</a>
 <a href="#torrone">Torrone</a>
+</details>
+<details class="ricettario" name="ricettari">
+<summary>Nonno Corrado</summary>
+<a href="#nonno-corrado">Il ricettario</a>
+<a href="#c-agnello">Agnello al Forno</a>
+<a href="#c-arancine">Arancine</a>
+<a href="#c-baccala-messinese">Baccalà alla Messinese</a>
+<a href="#c-baccala-umido">Baccalà in Umido</a>
+<a href="#c-pastette">Baccalà, Porri e Broccoli a Pastette</a>
+<a href="#c-brodo-pesce">Brodo di Pesce</a>
+<a href="#c-caponatina">Caponatina</a>
+<a href="#c-carne-sugo">Carne al Sugo</a>
+<a href="#c-carne-pizzaiola">Carne alla Pizzaiola</a>
+<a href="#c-coniglio">Coniglio Stimpirata</a>
+<a href="#c-crema">Crema Cioccolata e Vaniglia</a>
+<a href="#c-crispelle">Crispelle</a>
+<a href="#c-legumi">Fagiola, Fave e Lenticchie</a>
+<a href="#c-fagioli-pasta">Fagioli e Pasta con Fagioli</a>
+<a href="#c-falsomagro">Falsomagro</a>
+<a href="#c-fave">Fave (C. Carbè)</a>
+<a href="#c-fegato">Fegato Fritto</a>
+<a href="#c-frittelle-ricotta">Frittelle di Ricotta</a>
+<a href="#c-graffe">Graffe</a>
+<a href="#c-impanata-broccoli">Impanata di Broccoli</a>
+<a href="#c-impanata-fave">Impanata di Fave Fresche</a>
+<a href="#c-impanata-patate">Impanata Patate e Cipolla</a>
+<a href="#c-krapfen">Krapfen</a>
+<a href="#c-marmellata">Marmellata di Arance</a>
+<a href="#c-melanzane-cotolette">Melanzane a Cotolette</a>
+<a href="#c-parmigiana">Melanzane alla Parmigiana</a>
+<a href="#c-melanzane-aceto">Melanzane, Zucchine e Zucca con l'Aceto</a>
+<a href="#c-panettone">Panettone</a>
+<a href="#c-pasta-forno">Pasta al Forno</a>
+<a href="#c-pasta-carrettiera">Pasta alla Carrettiera</a>
+<a href="#c-pasta-broccoli">Pasta con il Broccolo</a>
+<a href="#c-pasta-mollica">Pasta con la Mollica</a>
+<a href="#c-pasta-uovo">Pasta con l'Uovo</a>
+<a href="#c-pasta-ceci">Pasta e Ceci</a>
+<a href="#c-pasta-fagioli">Pasta e Fagioli</a>
+<a href="#c-pasta-fagioli-campagnola">Pasta e Fagioli alla Campagnola</a>
+<a href="#c-pesce-brodo">Pesce in Brodo</a>
+<a href="#c-pizza">Pizza</a>
+<a href="#c-polpette-patate">Polpette di Patate</a>
+<a href="#c-salsa">Salsa di Pomodoro</a>
+<a href="#c-salsiccia">Salsiccia</a>
+<a href="#c-sugo-salsiccia">Sugo di Salsiccia</a>
+</details>
+<details class="ricettario" name="ricettari">
+<summary>Nonna Tina</summary>
+<a href="#nonna-tina">Il ricettario</a>
+<a href="#crostini">Crostini Toscani</a>
+<a href="#pasta-fresca">Pasta Fresca</a>
+<a href="#brodo">Brodo Vegetale</a>
+<a href="#ravioli">Ravioli Ricotta e Spinaci</a>
+<a href="#lasagne">Lasagne al Forno</a>
+<a href="#spezzatino">Spezzatino con Patate</a>
+</details>
 </div>
 </details>
 </li>
@@ -143,7 +192,7 @@ footer{text-align:center;padding:3rem 1rem;background:var(--bg-dark)}
 <li><a href="#crostini">Crostini toscani</a></li>
 <li><a href="#ravioli">Ravioli ricotta e spinaci al ragù</a></li>
 <li><a href="#punta-ripiena">Punta ripiena</a></li>
-<li>Agnello</li>
+<li><a href="#c-agnello">Agnello</a></li>
 <li>Pandoro con crema calda</li>
 </ul>
 <details class="foto-natale">
@@ -171,231 +220,6 @@ footer{text-align:center;padding:3rem 1rem;background:var(--bg-dark)}
 <a href="Natale-2026-STELF/7acc075c-b2cb-4596-bd08-c6eb8a4bcf60.jpeg" target="_blank" rel="noopener"><img src="Natale-2026-STELF/7acc075c-b2cb-4596-bd08-c6eb8a4bcf60.jpeg" alt="Anche il cane è vestito a festa" loading="lazy"></a>
 </div>
 </details>
-</section>
-
-<section id="crostini" class="recipe-card">
-<div class="recipe-image"><img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=800&q=80" alt="Crostini Toscani"></div>
-<div class="recipe-content">
-<span class="tag">Antipasto</span>
-<h2>Crostini Toscani (Crostini Neri)</h2>
-<h3>Ingredienti</h3>
-<ul>
-<li>500g di fegatini di pollo</li>
-<li>1 cipolla piccola, 1 carota, 1 gambo di sedano</li>
-<li>2 acciughe dissalate, 1 cucchiaio di capperi sotto sale</li>
-<li>1/2 bicchiere di Vin Santo (o vino bianco secco)</li>
-<li>Brodo di carne q.b., olio EVO, burro, sale e pepe</li>
-<li>Pane toscano "sciocco" (senza sale)</li>
-</ul>
-<h3>Procedimento</h3>
-<ol>
-<li>Pulire i fegatini e tritarli grossolanamente.</li>
-<li>Fare un soffritto finissimo con cipolla, carota e sedano in olio EVO.</li>
-<li>Aggiungere i fegatini, rosolarli e sfumare con il Vin Santo.</li>
-<li>Cuocere per 15-20 minuti aggiungendo brodo all'occorrenza.</li>
-<li>Aggiungere capperi e acciughe, poi passare tutto al passaverdure.</li>
-<li>Mantecare con una noce di burro e servire su pane toscano tostato.</li>
-</ol>
-<details>
-<summary>Variante veloce (5 porzioni)</summary>
-<h3>Ingredienti</h3>
-<ul>
-<li>380g di fegatini di pollo, 90g di cipolla bianca</li>
-<li>50g di capperi sott'aceto, 20g di acciughe sott'olio</li>
-<li>1 bicchiere di vino bianco, olio EVO, sale</li>
-</ul>
-<h3>Procedimento</h3>
-<ol>
-<li>Appassire la cipolla tritata nell'olio a fuoco basso.</li>
-<li>Unire i fegatini, rosolarli, salare e versare il vino.</li>
-<li>Cuocere finché non sono più rosa all'interno.</li>
-<li>Aggiungere capperi e acciughe e cuocere ancora un minuto.</li>
-<li>Frullare per pochi secondi e spalmare sul pane.</li>
-</ol>
-<p class="fonte">Adattata da <a href="https://blog.giallozafferano.it/nutellaandfriends/crostini-toscani-con-fegatini-di-pollo/" target="_blank" rel="noopener">Nutella and Friends</a></p>
-</details>
-</div>
-</section>
-
-<section id="pasta-fresca" class="recipe-card reverse">
-<div class="recipe-image"><img src="https://images.unsplash.com/photo-1556761223-4c4282c73f77?auto=format&fit=crop&w=800&q=80" alt="Pasta Fresca"></div>
-<div class="recipe-content">
-<span class="tag">Base</span>
-<h2>Pasta Fresca all'Uovo</h2>
-<h3>Ingredienti</h3>
-<ul>
-<li>400g di farina "00"</li>
-<li>4 uova grandi (a temperatura ambiente)</li>
-<li>Un pizzico di sale</li>
-</ul>
-<h3>Procedimento</h3>
-<ol>
-<li>Creare la fontana di farina e rompere le uova al centro.</li>
-<li>Incorporare gradualmente la farina partendo dall'interno.</li>
-<li>Impastare energicamente per 10-15 minuti finché non è liscia ed elastica.</li>
-<li>Far riposare coperta per 30 minuti prima di stenderla.</li>
-</ol>
-</div>
-</section>
-
-<section id="brodo" class="recipe-card">
-<div class="recipe-image"><img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80" alt="Brodo Vegetale"></div>
-<div class="recipe-content">
-<span class="tag">Base</span>
-<h2>Brodo Vegetale della Nonna</h2>
-<h3>Ingredienti</h3>
-<ul>
-<li>2 carote, 2 gambi di sedano, 1 cipolla grande</li>
-<li>2 pomodori maturi, 1 patata piccola</li>
-<li>Prezzemolo, alloro, pepe nero, sale grosso</li>
-<li>2-3 litri d'acqua fredda</li>
-</ul>
-<h3>Procedimento</h3>
-<ol>
-<li>Mettere le verdure a pezzi grossi in una pentola con acqua fredda.</li>
-<li>Portare a bollore e far sobbollire per almeno 1 ora.</li>
-<li>Filtrare il brodo schiacciando leggermente le verdure.</li>
-</ol>
-</div>
-</section>
-
-<section id="ravioli" class="recipe-card">
-<div class="recipe-content">
-<span class="tag">Primo Piatto</span>
-<h2>Ravioli di Ricotta e Spinaci al Ragù</h2>
-<p>Per 4-6 persone.</p>
-<h3>Sfoglia</h3>
-<ul>
-<li>150g di farina 0, 150g di semola rimacinata</li>
-<li>3 uova, un pizzico di sale, acqua q.b.</li>
-</ul>
-<h3>Ripieno</h3>
-<ul>
-<li>300g di ricotta ben scolata, 100g di spinaci (peso da cotti)</li>
-<li>60g di Parmigiano Reggiano, noce moscata, sale</li>
-<li>Maggiorana e timo (facoltativo)</li>
-</ul>
-<h3>Ragù</h3>
-<ul>
-<li>500g di macinato misto manzo e maiale</li>
-<li>1 cipolla dorata, 1 carota, mezza costa di sedano</li>
-<li>750ml di passata, 1 cucchiaio di concentrato</li>
-<li>Mezzo bicchiere di vino, olio EVO, sale e pepe</li>
-</ul>
-<h3>Procedimento</h3>
-<ol>
-<li><strong>Ragù:</strong> soffriggere il trito di verdure, rosolare bene la carne e sfumare col vino.</li>
-<li>Unire concentrato, passata, sale e pepe. Cuocere 2-3 ore a fuoco bassissimo, quasi coperto, allungando con poca acqua se serve.</li>
-<li><strong>Sfoglia:</strong> impastare farine, uova, sale e l'acqua necessaria. Far riposare coperto 30 minuti.</li>
-<li><strong>Ripieno:</strong> lessare gli spinaci, strizzarli molto bene, tritarli e mescolarli con ricotta, Parmigiano e aromi.</li>
-<li>Tirare la sfoglia sottile, distribuire il ripieno a mucchietti distanziati di 2-3 cm, coprire con altra sfoglia, far uscire l'aria e tagliare con la rotella.</li>
-<li>Lessare in acqua salata per 2-3 minuti, scolare con la schiumarola e condire delicatamente nel ragù.</li>
-</ol>
-<p class="fonte">Adattata da <a href="https://blog.giallozafferano.it/gustoamoreefantasie/ricetta-ravioli-di-ricotta-spinaci-al-ragu/" target="_blank" rel="noopener">Gusto Amore e Fantasie di Angie</a></p>
-</div>
-</section>
-
-<section id="lasagne" class="recipe-card reverse">
-<div class="recipe-image"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80" alt="Lasagne"></div>
-<div class="recipe-content">
-<span class="tag">Primo Piatto</span>
-<h2>Lasagne al Forno</h2>
-<h3>Ingredienti</h3>
-<ul>
-<li>Sfoglie di pasta fresca, 100g di Parmigiano</li>
-<li><strong>Ragù:</strong> 300g di carne trita, odori, 400g di passata, vino rosso</li>
-<li><strong>Besciamella:</strong> 50g di burro, 50g di farina, 500ml di latte, noce moscata</li>
-</ul>
-<h3>Procedimento</h3>
-<ol>
-<li>Preparare il ragù con una cottura lenta di almeno 2 ore.</li>
-<li>Preparare la besciamella scaldando il latte e unendolo al roux di burro e farina.</li>
-<li>Assemblare a strati: besciamella, pasta, ragù e Parmigiano.</li>
-<li>Infornare a 180°C per circa 30-40 minuti.</li>
-</ol>
-</div>
-</section>
-
-<section id="pizza" class="recipe-card">
-<div class="recipe-content">
-<span class="tag">Pane e Pizza</span>
-<h2>Pizza Muddiata Siciliana</h2>
-<p>Morbida sopra e croccante sotto, senza mozzarella.</p>
-<h3>Ingredienti</h3>
-<ul>
-<li>750g di farina di semola</li>
-<li>1 panetto di lievito di birra, sale</li>
-<li>3 cucchiai di olio EVO, più quello per la teglia</li>
-<li>Acqua tiepida (indicativamente 550-600ml, da regolare)</li>
-<li><strong>Condimento:</strong> salsa di pomodoro con sale e pepe, origano, olive nere, pecorino a piacere</li>
-</ul>
-<h3>Procedimento</h3>
-<ol>
-<li>Impastare tutto in una ciotola grande fino a una consistenza molto morbida, quasi cremosa.</li>
-<li>Lavorare a lungo con la mano, sollevando l'impasto dal basso verso l'alto.</li>
-<li>Far raddoppiare in un luogo tiepido.</li>
-<li>Stendere con le mani unte in una teglia grande ben oliata.</li>
-<li>Condire e far lievitare ancora 15 minuti.</li>
-<li>Cuocere in forno caldissimo (circa 240°C) per 15-17 minuti.</li>
-</ol>
-<p class="fonte">Adattata da <a href="https://blog.giallozafferano.it/lauraricette/pizza-amuddiata-ricetta-sicilianalaura-in-cucina/" target="_blank" rel="noopener">Laura in cucina</a></p>
-</div>
-</section>
-
-<section id="impanate" class="recipe-card reverse">
-<div class="recipe-image"><img src="https://images.unsplash.com/photo-1628191010210-a59de33e5941?auto=format&fit=crop&w=800&q=80" alt="Impanate"></div>
-<div class="recipe-content">
-<span class="tag">Piatto Unico</span>
-<h2>Impanate Siciliane</h2>
-<h3>Ingredienti impasto</h3>
-<ul><li>500g di semola rimacinata, 250ml di acqua, 10g di lievito, sale</li></ul>
-<h3>Versioni</h3>
-<ul>
-<li><strong>Salsiccia e broccoli:</strong> broccoli saltati con aglio e peperoncino e salsiccia a pezzi.</li>
-<li><strong>Cipolla e patate:</strong> patate a fette sottili e cipolle stufate lungamente.</li>
-</ul>
-<p>Stendere la pasta sottile, farcire, chiudere a mezzaluna con il tipico "cornicione" e infornare finché dorate.</p>
-<details open>
-<summary>Cipolle e salsiccia (5 impanate)</summary>
-<h3>Impasto</h3>
-<ul><li>400g di semola rimacinata, 200g di acqua, 8g di lievito fresco, 30g di olio EVO, 5g di sale</li></ul>
-<h3>Ripieno</h3>
-<ul>
-<li>1kg di cipolle dorate, 500g di salsiccia</li>
-<li>100g di Parmigiano, prezzemolo, olio, sale e pepe</li>
-</ul>
-<h3>Procedimento</h3>
-<ol>
-<li>Sciogliere il lievito nell'acqua tiepida, unire gli altri ingredienti e impastare fino a ottenere un panetto liscio. Far raddoppiare coperto.</li>
-<li>Stufare le cipolle affettate sottili, poi alzare la fiamma per asciugarle bene. Far raffreddare.</li>
-<li>Dividere l'impasto in 5 palline e farle riposare 15 minuti.</li>
-<li>Stendere dischi di circa 1mm, farcire con cipolle, salsiccia spellata e sbriciolata, Parmigiano e prezzemolo, lasciando il bordo libero.</li>
-<li>Ripiegare sopra e sotto, poi i lati, sigillando bene. Bucherellare con la forchetta.</li>
-<li>Cuocere in forno statico a 180°C per 30 minuti, controllando che la salsiccia sia cotta. Raffreddare su una griglia.</li>
-</ol>
-<p class="fonte">Adattata da <a href="https://blog.giallozafferano.it/ricettandocondany/ricetta-impanate-siciliane-con-cipolle-e-salsiccia/" target="_blank" rel="noopener">Ricettando con Dany</a></p>
-</details>
-</div>
-</section>
-
-<section id="spezzatino" class="recipe-card">
-<div class="recipe-image"><img src="https://images.unsplash.com/photo-1534939561126-855b8675edd7?auto=format&fit=crop&w=800&q=80" alt="Spezzatino"></div>
-<div class="recipe-content">
-<span class="tag">Secondo Piatto</span>
-<h2>Spezzatino con Patate</h2>
-<h3>Ingredienti</h3>
-<ul>
-<li>800g di carne di manzo, 500g di patate</li>
-<li>Cipolla, carota, sedano, vino rosso, passata di pomodoro, brodo</li>
-</ul>
-<h3>Procedimento</h3>
-<ol>
-<li>Rosolare la carne a cubetti con gli odori.</li>
-<li>Sfumare col vino, aggiungere il pomodoro e il brodo.</li>
-<li>Cuocere a fuoco bassissimo per 1 ora e mezza.</li>
-<li>Aggiungere le patate a cubetti e finire la cottura finché la carne è tenerissima.</li>
-</ol>
-</div>
 </section>
 
 <section id="nonna-maria" class="intro-section">
@@ -908,6 +732,933 @@ footer{text-align:center;padding:3rem 1rem;background:var(--bg-dark)}
 <p class="originale">📖 <a href="Ricette%20di%20nonna%20Maria/IMG_4710.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
 </div>
 </section>
+
+<section id="nonno-corrado" class="intro-section">
+<h2>Le Ricette di Nonno Corrado</h2>
+<p>Dai suoi fogli scritti a mano, con le aggiunte e le correzioni fatte negli anni. In fondo a ogni ricetta c'è il link alla foto della pagina originale.</p>
+</section>
+
+<section id="c-agnello" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Secondo Piatto</span>
+<h2>Agnello al Forno</h2>
+<h3>Prima versione</h3>
+<ol>
+<li>Si mischiano patate tagliate a fette, prezzemolo, aglio, pepe, rosmarino e sale.</li>
+<li>Sul fondo di una padella si mette cipolla tagliata, poi vi si mettono le patate condite come sopra.</li>
+<li><strong>Sopra</strong> (importante) si mette l'agnello, lasciato a macerare nel sale per un po'.</li>
+<li>Infine sopra vi si mettono dadini di burro, olio, vino bianco e si inforna.</li>
+</ol>
+<h3>Seconda versione</h3>
+<ol>
+<li>In una teglia si mettono le patate a fette con aglio, prezzemolo, pepe, sale, rosmarino, un po' di cipolla e capperi (chi li vuole).</li>
+<li>Di sopra si mette l'agnello lavato e asciugato, strofinato con un po' di sale.</li>
+<li>Nel mezzo si mette un po' di Gradina (margarina) o burro, olio abbondante e vino, e si tiene al forno.</li>
+<li>Se le patate sono cotte si può scendere (togliere dal forno). Se di sopra si brucia, si volta l'agnello.</li>
+</ol>
+<p>Senza agnello: patate al forno.</p>
+<p class="originale">📖 Vedi le pagine originali: <a href="Ricette%20di%20nonno%20Corrado/IMG_4739.jpeg" target="_blank" rel="noopener">foto 1</a> · <a href="Ricette%20di%20nonno%20Corrado/IMG_4746.jpeg" target="_blank" rel="noopener">foto 2</a> · <a href="Ricette%20di%20nonno%20Corrado/IMG_4737.jpeg" target="_blank" rel="noopener">foto 3</a></p>
+</div>
+</section>
+
+<section id="c-arancine" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Antipasto</span>
+<h2>Arancine</h2>
+<p>200g di carne trita per ½ kg di riso = 12 arancine.</p>
+<h3>Il sugo</h3>
+<ol>
+<li>Si fa soffriggere un po' di cipolla; quando è dorata si mette dentro un po' di osso o un po' di carne (che poi si può mangiare) e si fa rosolare con un po' di vino.</li>
+<li>Vi si mette un po' di conserva e un po' di salsina e si fa squagliare.</li>
+<li>Quando la carne è soffritta si aggiunge l'acqua (1 litro e ½).</li>
+<li>Quando è quasi cotta vi si mette la carne trita a polpettone. Quando il polpettone è cotto si toglie e si mette da parte.</li>
+</ol>
+<h3>Il riso</h3>
+<ol>
+<li>Intanto si prepara il riso. Attenzione a farlo cuocere al dente con l'acqua giusta, perché non si deve scolare.</li>
+<li>Quando è cotto vi si mescola un po' di sugo, tolto da quello preparato, e abbondante formaggio (pecorino preferibilmente, o parmigiano).</li>
+</ol>
+<h3>Il ripieno</h3>
+<ol>
+<li>Nel restante sugo si mette una scatola piccola di piselli, o mezza scatola grande.</li>
+<li>Il polpettone si sminuzza e si condisce con “la pisella”, con un po' di burro e con un po' di sugo (ne resta possibilmente).</li>
+<li>Nel mezzo si mette fontina, mozzarella oppure uova sode.</li>
+<li>Poi si preparano e si friggono.</li>
+</ol>
+<p class="originale">📖 Vedi le pagine originali: <a href="Ricette%20di%20nonno%20Corrado/IMG_4738.jpeg" target="_blank" rel="noopener">foto 1</a> · <a href="Ricette%20di%20nonno%20Corrado/IMG_4739.jpeg" target="_blank" rel="noopener">foto 2</a></p>
+</div>
+</section>
+
+<section id="c-baccala-messinese" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Secondo Piatto</span>
+<h2>Baccalà alla Messinese</h2>
+<h3>Ingredienti</h3>
+<ul>
+<li>Baccalà</li>
+<li>Patate a pezzettini, cipolle, olive, capperi</li>
+<li>Fichi secchi, uva secca, buccia di limone, sedano (tutti a pezzetti)</li>
+<li>Un po' di conserva o salsa, olio</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Si impana il baccalà e si frigge.</li>
+<li>A parte si mettono in un tegame tutti gli altri ingredienti e si aggiunge un po' di conserva o salsa, olio e un po' d'acqua, quanto si coprano.</li>
+<li>Quando sono a mezza cottura si aggiunge il baccalà.</li>
+</ol>
+<p>Se è stoccafisso (pesce stocco), si pulisce e si mette a cuocere assieme alle altre cose.</p>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4746.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-baccala-umido" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Secondo Piatto</span>
+<h2>Baccalà in Umido</h2>
+<h3>Il baccalà</h3>
+<ul>
+<li>Se è salato si sbollenta: prima si fa bollire l'acqua e poi vi si immerge per poco il baccalà. Si tolgono le spine più grosse.</li>
+<li>Se è nei pacchetti vi si immerge per pochissimo.</li>
+<li>Se è già dissalato (che si compra sott'acqua), sempre dargli una bollita.</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Si preparano patate a fette grosse, cipolla a fette, capperi e olive, una buccia di limone.</li>
+<li>In una pentola si mette olio, le cipolle, patate, capperi, olive, buccia, e nel mezzo il baccalà. Si copre con gli ingredienti.</li>
+<li>Infine si mette acqua fino a coprire il tutto, un po' di salsa, olio abbondante. Si sala e si fa cuocere.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4736.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-pastette" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Antipasto</span>
+<h2>Baccalà, Porri e Broccoli a Pastette</h2>
+<h3>Baccalà</h3>
+<ol>
+<li>Si bolle il baccalà, si toglie la spina, si fa a pezzettini e si mette aglio, prezzemolo e finocchio.</li>
+<li>S'impasta la pasta col lievito di birra, acqua tiepida e sale e si lascia 10 minuti. Si fa liquida.</li>
+<li>Poi vi si impasta il baccalà e con un cucchiaio bagnato si friggono le pastette.</li>
+</ol>
+<h3>Porri</h3>
+<p>Si bolliscono tagliati, con sale. Si scolano e si mette finocchio e acciughe.</p>
+<h3>Broccoli</h3>
+<p>Si bolliscono a pezzi, salati, si lasciano asciugare e si mette come condimento acciuga e formaggio.</p>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4736.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-brodo-pesce" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Primo Piatto</span>
+<h2>Brodo di Pesce di Ope (Boghe)</h2>
+<ol>
+<li>Si soffrigge l'aglio, si schiaccia un pomodoro oppure salsa.</li>
+<li>Appena bolle il po' di acqua che vi si mette, e che dovrà coprire il pesce, vi si mette il pesce (2 ogni persona).</li>
+<li>Il pesce deve cuocere fin quando si stacca dalla coda.</li>
+<li>Si cola e al brodo vi si mette il riso.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4734.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-caponatina" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Contorno</span>
+<h2>Caponatina</h2>
+<ol>
+<li>Tagliare le melanzane a dadini; si mettono con il sale e un peso. Dopo 10 minuti si stringono, si sciacquano, si stringono e si friggono nella padella senza mettere sale. Si mettono da parte.</li>
+<li>Intanto si preparano i peperoni, tagliati e fritti col sale. Si mettono da parte.</li>
+<li>Si prepara il sedano, si fa bollire un po'.</li>
+<li>Preparare in una padella olio, olive schiacciate, aglio, un po' di cipolla e si aggiunge il sedano e i capperi, senza sale.</li>
+<li>Dopo che sono rosolati si aggiungono melanzane e peperoni e un po' di salsa con un po' di acqua o olio.</li>
+<li>Un paio di cucchiaini di zucchero e aceto. Si fa dare una rosolata e si scende.</li>
+</ol>
+<p><strong>N.B.</strong> Tenersi, nel cuocere il tutto preventivamente, un po' indietro. Si può conservare in frigo per 2-3 giorni.</p>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4743.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-carne-sugo" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Secondo Piatto</span>
+<h2>Carne al Sugo (alla Siciliana)</h2>
+<ol>
+<li>Fare dorare mezza cipolla tritata in casseruola.</li>
+<li>Mettere i 2 tipi di carne infarinati, fare rosolare un po' e aggiungere del vino rosso.</li>
+<li>Versarvi il concentrato diluito in acqua (un litro o più).</li>
+<li>Mettere la carne di vitello (da spezzatino); a metà cottura aggiungervi il maiale (tagliato a pezzi da 80g circa).</li>
+<li>Far cuocere fino a carne cotta. Con la pentola a pressione: 25 minuti.</li>
+<li>Mezz'ora prima di pranzo aggiungere le patate, a fuoco lento e non a pressione. Quando le patate sono cotte tutto è pronto.</li>
+</ol>
+<h3>N.B.</h3>
+<ul>
+<li>Salare alla fine.</li>
+<li>Durante la cottura sostituire l'acqua evaporata.</li>
+<li>Se il liquido è abbondante aspettare che si sia ristretto, ma non si dimentichi che il sugo deve servire per condire i <strong>maccheroni</strong>.</li>
+</ul>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4745.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-carne-pizzaiola" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Secondo Piatto</span>
+<h2>Carne alla Pizzaiola</h2>
+<h3>Ingredienti</h3>
+<ul>
+<li>Pomodoro pelato, aglio, carne</li>
+<li>Sale, olio, un po' d'origano</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Si soffrigge l'aglio, mettere il pomodoro pelato e lo si schiaccia.</li>
+<li>Mettere sale e olio, poi si mette la carne e un po' d'origano.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4736.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-coniglio" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Secondo Piatto</span>
+<h2>Coniglio Stimpirata</h2>
+<ol>
+<li>Il coniglio si fa rosolare con acqua e olio.</li>
+<li>Quando è cotto vi si aggiungono tutti gli ingredienti della <a href="#c-caponatina">caponatina</a>.</li>
+<li>Un po' di aceto abbondante.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4743.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-crema" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Dolce</span>
+<h2>Crema Cioccolata e Crema Vaniglia</h2>
+<h3>Crema cioccolata</h3>
+<ul>
+<li>½ litro di latte, 50g di amido</li>
+<li>Cioccolato amaro, zucchero a piacere</li>
+<li>½ buccia di limone, un pizzico di cannella</li>
+</ul>
+<ol>
+<li>Prima mescolare amido, zucchero e cacao.</li>
+<li>Poi aggiungere il latte e porre sul fuoco piccolo, mescolando sempre.</li>
+<li>Si può mettere nella forma, che prima deve essere bagnata.</li>
+</ol>
+<h3>Crema vaniglia</h3>
+<p>Invece del cioccolato, 1 rosso d'uovo e 1 busta di vaniglia; poi è la stessa.</p>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4744.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-crispelle" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Antipasto</span>
+<h2>Crispelle</h2>
+<h3>Ingredienti</h3>
+<ul>
+<li>½ kg di farina, 25g di lievito</li>
+<li>Acqua</li>
+<li>13g di sale (2 cucchiaini e ½)</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Si impastano: impasto un po' molle, <strong>stare attenti all'acqua che si aggiunge</strong>.</li>
+<li>Si lasciano a lievitare per 60 minuti.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4739.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-legumi" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Contorno</span>
+<h2>Fagiola, Fave e Lenticchie</h2>
+<h3>Fagiola e fave</h3>
+<p>Mettere un po' di bicarbonato la sera. La mattina cambiare l'acqua e cuocere.</p>
+<h3>Lenticchie</h3>
+<p>Cuocere poco, senza bicarbonato.</p>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4743.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-fagioli-pasta" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Primo Piatto</span>
+<h2>Fagioli e Pasta con Fagioli</h2>
+<h3>I fagioli</h3>
+<ol>
+<li>Si soffrigge una cipolla media con pezzettini di lardo o pancetta affumicata.</li>
+<li>Quando tutto è dorato si aggiungono i fagioli (bagnati dalla sera prima) e 1 bicchiere d'acqua calda e si fa cuocere per ¼ d'ora, per insaporirli.</li>
+<li>Si aggiunge l'acqua, un po' più della quantità di fagioli, e si fanno cuocere. Il sale si mette all'ultimo.</li>
+</ol>
+<h3>La pasta</h3>
+<ol>
+<li>Si mettono 2 mestoli di fagioli e 1-2 litri di acqua.</li>
+<li>Si fa bollire e si aggiunge la pasta corta.</li>
+<li>Quando è pronta si aggiunge 1 tazzina di olio crudo.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4746.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-falsomagro" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Secondo Piatto</span>
+<h2>Falsomagro</h2>
+<h3>Ingredienti</h3>
+<ul>
+<li>Carne trita (o una fetta)</li>
+<li>Uova intere sbattute, parmigiano, pane grattato, aglio, prezzemolo, sale</li>
+<li>Uova sode, fontina o gruviera, mortadella o prosciutto</li>
+<li>Cipolla, burro e olio, un po' di pomodoro pelato, piselli</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>La carne trita si condisce impastandola con uova, parmigiano, pane grattato, aglio, prezzemolo e sale.</li>
+<li>Intanto si preparano le uova sode, la fontina o gruviera, la mortadella o il prosciutto.</li>
+<li>Sulla carta oleata bagnata si fa una sfoglia di carne condita, si arrotola e, sempre bagnando le mani, si lega col filo.</li>
+<li>Quando è legata si soffrigge, se è fatta con la carne tritata; se è una fetta non c'è bisogno.</li>
+<li>Si prepara un po' di cipolla e si soffrigge in burro e olio con un po' di pomodoro pelato. Si aggiunge un po' di acqua e vi si mettono dentro i rotoli di carne.</li>
+<li>Un po' prima di scenderla si aggiunge la pisella. Quando il sughetto è concentrato si scende.</li>
+<li>Quando è raffreddato si toglie il laccio, si taglia e vi si mette il sugo. Si pone in una padella e, quando si deve servire, gli si dà una riscaldata.</li>
+</ol>
+<p>Da premettere che nella fetta non si mette pane grattato, prezzemolo, aglio e uova, in quanto è già intera.</p>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4744.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-fave" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Contorno</span>
+<h2>Fave (C. Carbè)</h2>
+<ol>
+<li>½ cipolla soffritta nella pentola a pressione.</li>
+<li>Alle fave preparate si tolgono i naselli. Si mettono nella cipolla che soffrigge e si gira.</li>
+<li>Poi aggiungo acqua, 2 dita più alto delle fave. Sale, peperoncino.</li>
+<li>Cuocere 1 ora.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4734.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-fegato" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Secondo Piatto</span>
+<h2>Fegato Fritto</h2>
+<ol>
+<li>Si soffrigge il fegato con olio, vino e sale.</li>
+<li>Intanto si friggono le patate a fette. Quando sono a metà cottura si mette la cipolla tagliata a fettine.</li>
+<li>Quando sono cotte vi si mette dentro il fegato, si girano e si servono.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4738.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-frittelle-ricotta" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Dolce</span>
+<h2>Frittelle di Ricotta</h2>
+<ol>
+<li>S'impasta la ricotta con uovo, zucchero e cannella.</li>
+<li>La pasta s'impasta con un uovo, vino bianco, strutto o burro, un po' d'acqua o latte, senza sale.</li>
+<li>Si possono passare nello zucchero.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4739.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-graffe" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Dolce</span>
+<h2>Graffe</h2>
+<h3>Dose</h3>
+<ul>
+<li>1kg di farina, 100g di burro, 100g di zucchero</li>
+<li>50g di lievito di birra, un pizzico di sale</li>
+<li>Limone grattugiato, 4 uova, un po' di latte</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>A lievitare per 4 ore.</li>
+<li>Nel friggere cominciare da quella che si è fatta per prima.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4737.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-impanata-broccoli" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Pane e Pizza</span>
+<h2>Impanata di Broccoli</h2>
+<h3>Pasta</h3>
+<ul>
+<li>300g di farina, 2 cucchiaini rasi di sale</li>
+<li>4 cucchiai di olio, 15-20g di lievito</li>
+</ul>
+<p>S'impasta dura e si mette a lievitare 20 minuti / mezz'ora.</p>
+<h3>Ripieno</h3>
+<ol>
+<li>Intanto si preparano i broccoli, lessati e salati.</li>
+<li>Si trita aglio, prezzemolo e salsina o pomodori pelati e si soffriggono con olio e burro.</li>
+<li>Dentro vi si mette la salsiccia (o tonno in scatola), i broccoli e la fontina.</li>
+<li>Poi si confeziona e si inforna.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4738.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-impanata-fave" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Pane e Pizza</span>
+<h2>Impanata di Fave Fresche</h2>
+<ol>
+<li>Si puliscono “le faviane” togliendo anche i naselli. Si trita tanta cipolla.</li>
+<li>Si prepara la pasta e vi si mettono a strati cipolla e fave, e intanto la fontina, olio e sale.</li>
+</ol>
+<p>Vi si possono mettere carciofi (sempre crudi) tagliati a fettine sottili, che in precedenza sono stati passati con il limone.</p>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4738.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-impanata-patate" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Pane e Pizza</span>
+<h2>Impanata Patate e Cipolla</h2>
+<h3>Ingredienti</h3>
+<ul>
+<li>½ kg di farina, 1 panetto di lievito (25g)</li>
+<li>Patate crude, cipolla a fettine piccole, pepe nero</li>
+<li>Olio</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Fare una pallottola con un po' di pasta e metterla in un tegamino con acqua: quando sale, la pasta è pronta.</li>
+<li>La farina va impastata con olio.</li>
+<li>1 ora o ½ di lievitazione.</li>
+</ol>
+<h3>Altra dose</h3>
+<ul>
+<li>500g di farina, 20g di sale</li>
+<li>1 bustina di lievito, 2 cucchiaini di zucchero</li>
+</ul>
+<h3>Gli orari segnati</h3>
+<ul>
+<li>Ore 9: impastate (segue una parola illeggibile)</li>
+<li>Ore 11,30: messe nelle impanatiere</li>
+<li>Ore 12,30: infornate</li>
+</ul>
+<p>È venuta all'1,30. <strong>Anticipare la prossima volta!</strong></p>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4733.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-krapfen" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Dolce</span>
+<h2>Krapfen</h2>
+<h3>Dose</h3>
+<ul>
+<li>1kg di farina, 100g di burro, 100g di zucchero</li>
+<li>1 pizzico di sale, 1 grattugiata di limone</li>
+<li>50g di lievito di birra, 4 uova, un po' di latte</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Messi a lievitare per 4 ore almeno.</li>
+<li>Si infarinano e a friggere si inizia dalle prime fatte.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4746.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-marmellata" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Dolce</span>
+<h2>Marmellata di Arance</h2>
+<h3>Ingredienti</h3>
+<p>In proporzione: ½ kg di arance e 400g di zucchero.</p>
+<h3>Procedimento</h3>
+<ol>
+<li>Tre giorni prima trapuntare le arance con una forchetta, cambiando l'acqua.</li>
+<li>Poi togliere cima e fondo delle arance, tranciandole a fettine che taglieremo in 4.</li>
+<li>In una pentola mettere arance e zucchero, mischiarle e cuocere a fuoco lentissimo, <strong>senza girare</strong>, per 1 ora.</li>
+<li>Per vedere se è cotta, con un cucchiaio prenderne un po' e versarla in acqua: se va a fondo è pronta, se si spappola non è pronta.</li>
+<li>Ancora calda mettere in piccoli vasetti e lasciare raffreddare coperti.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4735.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-melanzane-cotolette" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Contorno</span>
+<h2>Melanzane a Cotolette</h2>
+<p>Si bolliscono, si impanano e si friggono come le cotolette.</p>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4736.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-parmigiana" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Secondo Piatto</span>
+<h2>Melanzane alla Parmigiana</h2>
+<ol>
+<li>Si tagliano a fette e si mettono con un po' di sale e acqua finché si coprono, 15 minuti. Si stringono e si friggono.</li>
+<li>Poi sotto si mette salsa, burro a pezzettini o olio.</li>
+<li>Si fanno a strati: melanzane, salsa, burro, mortadella o prosciutto, uova sode, parmigiano, melanzane.</li>
+<li>Si infornano per 10 minuti.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4736.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-melanzane-aceto" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Contorno</span>
+<h2>Melanzane, Zucchine e Zucca con l'Aceto</h2>
+<h3>Melanzane a spicchi</h3>
+<ol>
+<li>Si tagliano le melanzane per lungo a spicchi. Si mettono a bollire intere, con un po' di sale.</li>
+<li>Si scendono e si fanno raffreddare. Si friggono a una a una.</li>
+<li>Poi si frigge l'aglio tagliato grosso e si mettono tutte le melanzane. Si mette un po' d'aceto e si scendono.</li>
+</ol>
+<h3>Zucchine a fette</h3>
+<p>Si friggono le zucchine e si sala però l'olio. Poi è lo stesso delle melanzane.</p>
+<h3>Zucca d'inverno a fette</h3>
+<p>Lo stesso delle zucchine.</p>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4743.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-panettone" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Dolce</span>
+<h2>Panettone</h2>
+<h3>Dose</h3>
+<ul>
+<li><strong>Per ogni uovo:</strong> 50g di zucchero e 40g di amido</li>
+<li>Fino a 4 o 5 uova: 1 busta di Pane degli Angeli e 1 busta di vaniglia</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Si prepara la teglia imburrata e foderata con carta oleata.</li>
+<li>Si montano le chiare a neve. Si sbattono i rossi e vi si aggiunge lo zucchero.</li>
+<li>Man mano che sbatto i rossi con lo zucchero (che deve essere liquefatto), piano piano aggiungo l'amido, sbattendo però con la forchetta.</li>
+<li>Siccome diventa duro, col cucchiaio di legno vi aggiungo cucchiaiate di bianco montato.</li>
+<li>Quando è finito tutto aggiungo il Pane degli Angeli e la vaniglia e lo verso nella teglia o nello stampo. Nello stampo si può mettere burro spruzzato di farina.</li>
+<li>Si tiene nel forno circa 20 minuti a 160/200 gradi.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4737.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-pasta-forno" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Primo Piatto</span>
+<h2>Pasta al Forno</h2>
+<h3>Ragù</h3>
+<ul>
+<li>Carne trita, metà maiale e metà vitello, macinata grossa</li>
+<li>Cipolla, vino, estratto sciolto, un po' di salsa, un pizzico di zucchero</li>
+<li>Piselli, carote tagliate, sedano, sale, pepe</li>
+</ul>
+<ol>
+<li>Nella cipolla soffritta aggiungo la carne, poi il vino.</li>
+<li>Aggiungo estratto sciolto, un po' di salsa e un pizzico di zucchero.</li>
+<li>Aggiungo piselli, carote e sedano, ½ cm di acqua e faccio “accutturare” (cuocere lentamente).</li>
+</ol>
+<h3>Pasta</h3>
+<ol>
+<li>Farla cuocere, però lasciarla un po' intensa (al dente). Prima di scolarla aggiungo un goccio di olio, poi la scolo e la metto nella stessa pentola.</li>
+<li>Aggiungo il ragù (un po' lo lascio da parte) e la giro. Aggiungo parmigiano.</li>
+<li>Quando è amalgamata la metto nella teglia. Faccio il 1° strato e aggiungo solo prosciutto cotto, uova dure fatte a pezzettini, fontina oppure Galbanino o Asiago.</li>
+<li>Dopo il 1° strato aggiungo ragù, parmigiano ecc. per il 2° strato.</li>
+<li>Alla fine ragù e parmigiano, e inforno per circa ½ ora.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4740.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-pasta-carrettiera" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Primo Piatto</span>
+<h2>Pasta alla Carrettiera</h2>
+<ol>
+<li>Si spella il pomodoro con un po' d'acqua e vi si tolgono anche i semi.</li>
+<li>Si mette a friggere l'aglio; quando è dorato si aggiunge il basilico (importante) e il pomodoro, e si schiaccia fino che cuoce.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4746.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-pasta-broccoli" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Primo Piatto</span>
+<h2>Pasta con il Broccolo</h2>
+<h3>Ingredienti</h3>
+<ul>
+<li>Broccolo</li>
+<li>1 piccola cipolla, olio</li>
+<li>1 o 2 acciughe, passolina (uvetta, piccola preferibilmente), pinoli abbondanti</li>
+<li>Pepe, sale, zafferano</li>
+<li>Fusilli lunghi col buco, oppure spaghetti</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Broccolo, senza filamenti o parti dure, bollito per qualche minuto, in modo che alla fine sia cotto ma non eccessivamente.</li>
+<li>In una padella larga soffriggere dolcemente una piccola cipolla tagliata molto piccola (usare olio).</li>
+<li>Aggiungere una/due acciughe, passolina immersa per qualche minuto in acqua tiepida e scolata, pinoli abbondanti, pepe, sale, zafferano sciolto in un po' d'acqua.</li>
+<li>Aggiungere il broccolo e sminuzzarlo nella stessa padella con una posata. Fare insaporire e controllare il gusto.</li>
+<li>Cuocere i fusilli (hanno il buco al centro, è pasta lunga) oppure spaghetti. Sono preferibili i fusilli perché il condimento entra nel buco.</li>
+<li>Unire nella padella e fare insaporire a fuoco lento per qualche minuto.</li>
+</ol>
+<h3>Note</h3>
+<ul>
+<li>Il condimento può essere preparato anche ore prima.</li>
+<li>Se necessario (ospiti ritardatari!!) mettere in una teglia un po' d'olio, spargere il pane grattugiato, versare la pasta condita e spargere sopra un po' di pane grattugiato. Mettere in forno.</li>
+</ul>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4742.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-pasta-mollica" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Primo Piatto</span>
+<h2>Pasta con la Mollica</h2>
+<h3>Ingredienti</h3>
+<p>Aglio, acciughe, capperi, estratto, pepe rosso, mollica.</p>
+<h3>Procedimento</h3>
+<ol>
+<li>Si mette a soffriggere l'aglio con la conserva e con le acciughe.</li>
+<li>Si aggiunge l'acqua calda e si fa consumare un po'.</li>
+</ol>
+<p>Per farla più blanda si aggiunge un po' di salsa e si usa meno conserva di pomodoro, che è la base del tutto.</p>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4739.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-pasta-uovo" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Primo Piatto</span>
+<h2>Pasta con l'Uovo</h2>
+<ol>
+<li>Soffriggere aglio e prezzemolo con burro o olio. Aggiungere salsa o conserva e mettere l'acqua.</li>
+<li>Quando bolle mettere la pasta.</li>
+<li>Sbattere l'uovo, dove si aggiunge il formaggio, e versare dentro. Quando è cotta la pasta va bene.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4737.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-pasta-ceci" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Primo Piatto</span>
+<h2>Pasta e Ceci</h2>
+<ol>
+<li>Mettere i ceci a mollo la sera prima (con un po' di bicarbonato per fare più in fretta).</li>
+<li>Dopo che sono stati scolati (lavati dell'acqua col bicarbonato della notte), nella stessa acqua mettere 2 spicchi di aglio pestati, un po' di olio, sale e del rosmarino. Si fanno cuocere.</li>
+<li>Metà si possono allungare e mettervi della pasta.</li>
+<li>Cuocere a pressione ¼ d'ora, raffreddarli e aprirli subito.</li>
+</ol>
+<h3>Se si vuole fare la pasta</h3>
+<p>Cuocerli per 10 minuti, tirarne un po' fuori con il brodo, aggiungere un po' d'acqua (nelle due parti): con una si fa la pasta, l'altra si fa cuocere a piacimento fino a cottura ultimata.</p>
+<p><strong>Nota:</strong> farli anche senza bicarbonato.</p>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4745.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-pasta-fagioli" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Primo Piatto</span>
+<h2>Pasta e Fagioli</h2>
+<ol>
+<li>Si fanno lessare i fagioli (con la pentola a pressione 10/15 minuti).</li>
+<li>Si fanno soffriggere in una pentola un bel po' di cipolle tritate finemente, 4 o 5 spicchi di aglio e prezzemolo tritato. Assieme si mette della pancetta tagliata a dadini. Si innaffia tutto con un po' di vino nero (siculo) o rosso. Si sala.</li>
+<li>Intanto si prendono con una schiumarola i fagioli e vi si aggiungono un po' alla volta; si aggiunge un altro po' di vino nero (o rosso).</li>
+<li>Quando i fagioli (tutti o quasi tutti) sono rosolati, si riversano i rimanenti nella pentola dove sono rosolati gli altri.</li>
+<li>Si aggiunge dell'acqua se occorre e si fanno cuocere.</li>
+</ol>
+<p>Vedi anche <a href="#c-pasta-fagioli-campagnola">alla campagnola</a>.</p>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4734.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-pasta-fagioli-campagnola" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Primo Piatto</span>
+<h2>Pasta e Fagioli alla Campagnola</h2>
+<ol>
+<li>La sera si mettono a bagno.</li>
+<li>La mattina si aggiungono 1 carota, 2 pomodori, molto sedano e una goccia di olio.</li>
+<li>Una volta quasi cotti, a parte si soffrigge un po' di pancetta e vi si butta dentro.</li>
+</ol>
+<p>Cottura a pressione 30 minuti (ovviamente da quando fischia).</p>
+<details open>
+<summary>All'osso del prosciutto crudo</summary>
+<p>I fagioli si fanno lessare a metà con aglio e prezzemolo. Vi si aggiunge un osso di prosciutto. Alla fine si toglie.</p>
+</details>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4747.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-pesce-brodo" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Secondo Piatto</span>
+<h2>Pesce in Brodo (Ope o altro)</h2>
+<ol>
+<li>2/3 spicchi d'aglio tagliato soffritto, più pomodoro, e si fa cuocere. Si aggiunge prezzemolo e un po' di capperi.</li>
+<li>Si aggiunge il pesce e un po' d'acqua. Si fa consumare e si aggiunge agli spaghetti.</li>
+</ol>
+<p>Se si vuole fare il riso in brodo si passa il tutto al setaccio, vi si aggiunge un po' d'acqua e vi si mette il riso.</p>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4747.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-pizza" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Pane e Pizza</span>
+<h2>Pizza</h2>
+<h3>Ingredienti</h3>
+<ul>
+<li>400g di farina dura</li>
+<li>15g di sale, 25g di lievito</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Impasto alle ore 9: 2 ore di lievitazione.</li>
+<li>Forno a 200°. Coprire sopra con carta forno.</li>
+<li>Sfornare alle 12,30.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4733.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-polpette-patate" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Antipasto</span>
+<h2>Polpette di Patate</h2>
+<ol>
+<li>Dopo che le patate sono bollite e schiacciate, si condiscono con formaggio, pepe, aglio, prezzemolo, a volontà noce moscata, e uova intere finché s'impastano un po' dure.</li>
+<li>Si fanno a polpette, s'infarinano e si friggono.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4746.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-salsa" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Sugo</span>
+<h2>Salsa</h2>
+<ol>
+<li>Taglio il pomodoro e metto assieme basilico, pomodoro, cipolla, olio e sale. Mettere in pentola a pressione e cuocere 3 minuti o tre e ½.</li>
+<li>Passare a setaccio.</li>
+<li>Se è liquida si soffrigge un po' di aglio con olio d'oliva e si fa cuocere affinché restringa. A piacere aggiungere lo zucchero.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4744.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-salsiccia" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Secondo Piatto</span>
+<h2>Salsiccia (fatta in casa)</h2>
+<p>Verso novembre.</p>
+<h3>Ingredienti</h3>
+<ul>
+<li>Ogni 800g di carne, 3g di sale fino</li>
+<li>Pepe, finocchio, poco vino</li>
+</ul>
+<p>S'impasta col vino (poco) e si fa riposare per 2 ore.</p>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4738.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="c-sugo-salsiccia" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Sugo</span>
+<h2>Sugo di Salsiccia</h2>
+<ol>
+<li>Cipolla: soffriggere con poco olio. <strong>Appassire</strong>, non fritto.</li>
+<li>Metto la salsiccia e giro.</li>
+<li>2 cucchiai di estratto e lo squaglio.</li>
+<li>½ bicchiere di vino rosso e lo sfumo col coperchio 5 minuti.</li>
+<li>Copro la salsiccia con acqua. Cuoce lentamente.</li>
+<li>Dopo, alla fine, metto le patate.</li>
+</ol>
+<p class="originale">📖 <a href="Ricette%20di%20nonno%20Corrado/IMG_4741.jpeg" target="_blank" rel="noopener">Vedi la pagina originale</a></p>
+</div>
+</section>
+
+<section id="nonna-tina" class="intro-section">
+<h2>Le Ricette di Nonna Tina</h2>
+</section>
+
+<section id="crostini" class="recipe-card">
+<div class="recipe-image"><img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=800&q=80" alt="Crostini Toscani"></div>
+<div class="recipe-content">
+<span class="tag">Antipasto</span>
+<h2>Crostini Toscani (Crostini Neri)</h2>
+<h3>Ingredienti</h3>
+<ul>
+<li>500g di fegatini di pollo</li>
+<li>1 cipolla piccola, 1 carota, 1 gambo di sedano</li>
+<li>2 acciughe dissalate, 1 cucchiaio di capperi sotto sale</li>
+<li>1/2 bicchiere di Vin Santo (o vino bianco secco)</li>
+<li>Brodo di carne q.b., olio EVO, burro, sale e pepe</li>
+<li>Pane toscano "sciocco" (senza sale)</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Pulire i fegatini e tritarli grossolanamente.</li>
+<li>Fare un soffritto finissimo con cipolla, carota e sedano in olio EVO.</li>
+<li>Aggiungere i fegatini, rosolarli e sfumare con il Vin Santo.</li>
+<li>Cuocere per 15-20 minuti aggiungendo brodo all'occorrenza.</li>
+<li>Aggiungere capperi e acciughe, poi passare tutto al passaverdure.</li>
+<li>Mantecare con una noce di burro e servire su pane toscano tostato.</li>
+</ol>
+<details>
+<summary>Variante veloce (5 porzioni)</summary>
+<h3>Ingredienti</h3>
+<ul>
+<li>380g di fegatini di pollo, 90g di cipolla bianca</li>
+<li>50g di capperi sott'aceto, 20g di acciughe sott'olio</li>
+<li>1 bicchiere di vino bianco, olio EVO, sale</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Appassire la cipolla tritata nell'olio a fuoco basso.</li>
+<li>Unire i fegatini, rosolarli, salare e versare il vino.</li>
+<li>Cuocere finché non sono più rosa all'interno.</li>
+<li>Aggiungere capperi e acciughe e cuocere ancora un minuto.</li>
+<li>Frullare per pochi secondi e spalmare sul pane.</li>
+</ol>
+<p class="fonte">Adattata da <a href="https://blog.giallozafferano.it/nutellaandfriends/crostini-toscani-con-fegatini-di-pollo/" target="_blank" rel="noopener">Nutella and Friends</a></p>
+</details>
+</div>
+</section>
+
+<section id="pasta-fresca" class="recipe-card reverse">
+<div class="recipe-image"><img src="https://images.unsplash.com/photo-1556761223-4c4282c73f77?auto=format&fit=crop&w=800&q=80" alt="Pasta Fresca"></div>
+<div class="recipe-content">
+<span class="tag">Base</span>
+<h2>Pasta Fresca all'Uovo</h2>
+<h3>Ingredienti</h3>
+<ul>
+<li>400g di farina "00"</li>
+<li>4 uova grandi (a temperatura ambiente)</li>
+<li>Un pizzico di sale</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Creare la fontana di farina e rompere le uova al centro.</li>
+<li>Incorporare gradualmente la farina partendo dall'interno.</li>
+<li>Impastare energicamente per 10-15 minuti finché non è liscia ed elastica.</li>
+<li>Far riposare coperta per 30 minuti prima di stenderla.</li>
+</ol>
+</div>
+</section>
+
+<section id="brodo" class="recipe-card">
+<div class="recipe-image"><img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80" alt="Brodo Vegetale"></div>
+<div class="recipe-content">
+<span class="tag">Base</span>
+<h2>Brodo Vegetale della Nonna</h2>
+<h3>Ingredienti</h3>
+<ul>
+<li>2 carote, 2 gambi di sedano, 1 cipolla grande</li>
+<li>2 pomodori maturi, 1 patata piccola</li>
+<li>Prezzemolo, alloro, pepe nero, sale grosso</li>
+<li>2-3 litri d'acqua fredda</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Mettere le verdure a pezzi grossi in una pentola con acqua fredda.</li>
+<li>Portare a bollore e far sobbollire per almeno 1 ora.</li>
+<li>Filtrare il brodo schiacciando leggermente le verdure.</li>
+</ol>
+</div>
+</section>
+
+<section id="ravioli" class="recipe-card">
+<div class="recipe-content">
+<span class="tag">Primo Piatto</span>
+<h2>Ravioli di Ricotta e Spinaci al Ragù</h2>
+<p>Per 4-6 persone.</p>
+<h3>Sfoglia</h3>
+<ul>
+<li>150g di farina 0, 150g di semola rimacinata</li>
+<li>3 uova, un pizzico di sale, acqua q.b.</li>
+</ul>
+<h3>Ripieno</h3>
+<ul>
+<li>300g di ricotta ben scolata, 100g di spinaci (peso da cotti)</li>
+<li>60g di Parmigiano Reggiano, noce moscata, sale</li>
+<li>Maggiorana e timo (facoltativo)</li>
+</ul>
+<h3>Ragù</h3>
+<ul>
+<li>500g di macinato misto manzo e maiale</li>
+<li>1 cipolla dorata, 1 carota, mezza costa di sedano</li>
+<li>750ml di passata, 1 cucchiaio di concentrato</li>
+<li>Mezzo bicchiere di vino, olio EVO, sale e pepe</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li><strong>Ragù:</strong> soffriggere il trito di verdure, rosolare bene la carne e sfumare col vino.</li>
+<li>Unire concentrato, passata, sale e pepe. Cuocere 2-3 ore a fuoco bassissimo, quasi coperto, allungando con poca acqua se serve.</li>
+<li><strong>Sfoglia:</strong> impastare farine, uova, sale e l'acqua necessaria. Far riposare coperto 30 minuti.</li>
+<li><strong>Ripieno:</strong> lessare gli spinaci, strizzarli molto bene, tritarli e mescolarli con ricotta, Parmigiano e aromi.</li>
+<li>Tirare la sfoglia sottile, distribuire il ripieno a mucchietti distanziati di 2-3 cm, coprire con altra sfoglia, far uscire l'aria e tagliare con la rotella.</li>
+<li>Lessare in acqua salata per 2-3 minuti, scolare con la schiumarola e condire delicatamente nel ragù.</li>
+</ol>
+<p class="fonte">Adattata da <a href="https://blog.giallozafferano.it/gustoamoreefantasie/ricetta-ravioli-di-ricotta-spinaci-al-ragu/" target="_blank" rel="noopener">Gusto Amore e Fantasie di Angie</a></p>
+</div>
+</section>
+
+<section id="lasagne" class="recipe-card reverse">
+<div class="recipe-image"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80" alt="Lasagne"></div>
+<div class="recipe-content">
+<span class="tag">Primo Piatto</span>
+<h2>Lasagne al Forno</h2>
+<h3>Ingredienti</h3>
+<ul>
+<li>Sfoglie di pasta fresca, 100g di Parmigiano</li>
+<li><strong>Ragù:</strong> 300g di carne trita, odori, 400g di passata, vino rosso</li>
+<li><strong>Besciamella:</strong> 50g di burro, 50g di farina, 500ml di latte, noce moscata</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Preparare il ragù con una cottura lenta di almeno 2 ore.</li>
+<li>Preparare la besciamella scaldando il latte e unendolo al roux di burro e farina.</li>
+<li>Assemblare a strati: besciamella, pasta, ragù e Parmigiano.</li>
+<li>Infornare a 180°C per circa 30-40 minuti.</li>
+</ol>
+</div>
+</section>
+
+<section id="spezzatino" class="recipe-card">
+<div class="recipe-image"><img src="https://images.unsplash.com/photo-1534939561126-855b8675edd7?auto=format&fit=crop&w=800&q=80" alt="Spezzatino"></div>
+<div class="recipe-content">
+<span class="tag">Secondo Piatto</span>
+<h2>Spezzatino con Patate</h2>
+<h3>Ingredienti</h3>
+<ul>
+<li>800g di carne di manzo, 500g di patate</li>
+<li>Cipolla, carota, sedano, vino rosso, passata di pomodoro, brodo</li>
+</ul>
+<h3>Procedimento</h3>
+<ol>
+<li>Rosolare la carne a cubetti con gli odori.</li>
+<li>Sfumare col vino, aggiungere il pomodoro e il brodo.</li>
+<li>Cuocere a fuoco bassissimo per 1 ora e mezza.</li>
+<li>Aggiungere le patate a cubetti e finire la cottura finché la carne è tenerissima.</li>
+</ol>
+</div>
+</section>
 </main>
 
 <footer><p>&copy; 2026 Le Ricette dello S•T•E•L•F | Il sapore del Natale in famiglia</p></footer>
@@ -918,7 +1669,7 @@ const menus = document.querySelectorAll(".tendina");
 document.addEventListener("click", e => {
   const summary = e.target.closest("summary");
   menus.forEach(m => {
-    if (!summary || summary.parentElement !== m) m.open = false;
+    if (!summary || !m.contains(summary)) m.open = false;
   });
 });
 // Nasconde il riquadro se una foto non si carica
